@@ -326,3 +326,8 @@ body {
 }
 
 .surface-band .three-col { margin-top: 32px; }
+
+.section .three-col .panel p.stat { font-size: 44px; line-height: 1.1; font-weight: 600; letter-spacing: -1.2px; color: var(--crimson); margin: 0 0 14px; }
+.callout { background: var(--ink); color: var(--on-dark); border-left: 4px solid var(--gold); padding: 20px 24px; margin-top: 24px; font-size: 17px; line-height: 1.55; }
+.callout a { color: inherit; }
+.callout-next { margin-top: 24px; font-size: 21px; line-height: 1.4; font-weight: 600; color: var(--ink); }
