@@ -1,0 +1,86 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Thesis: red teaming is a search problem | Flameback Labs"
+  description="How much you find depends on how much search you can afford. Why Flameback cares about one number: cost per verified finding."
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Thesis</p>
+      <h1>Red teaming is a search problem.</h1>
+      <p class="lead">
+        Finding a non-obvious exploit means trying many paths, dropping most, and going deep on a few. How much you find depends on how much search you can afford. So we care about one number: <strong>cost per verified finding</strong>.
+      </p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="container rail">
+      <p class="rail-label">Breadth</p>
+      <div class="rail-body">
+        <h2>Use small models for breadth.</h2>
+        <p>
+          Most of the work is reconnaissance and dead ends. Compact models trained to attack should do it for a fraction of what flagship models cost. That is how a swarm becomes something you can run every night.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="container rail">
+      <p class="rail-label">Depth</p>
+      <div class="rail-body">
+        <h2>Save frontier models for depth.</h2>
+        <p>
+          Some paths need stronger reasoning. Those can be escalated to a frontier model, only if the customer approves it and the provider’s policies allow it.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="container rail">
+      <p class="rail-label">Proof</p>
+      <div class="rail-body">
+        <h2>Trust nothing until it reproduces.</h2>
+        <p>
+          AI models can report convincing bugs that aren’t real. A finding counts only when it can be replayed.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="container rail">
+      <p class="rail-label">Roadmap</p>
+      <div class="rail-body">
+        <h2>We’re building the whole stack.</h2>
+        <dl class="roadmap">
+          <dt>Now</dt>
+          <dd>The attack harness and verifier, running on open-weight models</dd>
+          <dt>Next</dt>
+          <dd>Specialized attacker models, trained where stock models fall short</dd>
+          <dt>Later</dt>
+          <dd>Custom GPU kernels and serving, to push the cost of search down further</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="container rail">
+      <p class="rail-label">The name</p>
+      <div class="rail-body wide name-grid">
+        <div>
+          <h2>Why “Flameback”</h2>
+          <p>
+            The black-rumped flameback is a golden-backed woodpecker found across South Asia. It taps its way along a tree until it finds what’s hiding underneath. That’s the job.
+          </p>
+        </div>
+        <img src="/assets/icon-light.png" alt="Geometric emblem of a flameback woodpecker with a crimson crest" class="bird" loading="lazy" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

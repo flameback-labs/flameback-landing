@@ -1,0 +1,17 @@
+---
+interface Props {
+  label?: string;
+}
+
+const { label = "Become a design partner" } = Astro.props;
+const email = "founders@flamebacklabs.com";
+const href = `mailto:${email}?subject=${encodeURIComponent("Design partner")}`;
+---
+
+<div class="cta">
+  <div class="cta-actions">
+    <a href={href} class="btn-chamfer btn-crimson">{label}</a>
+    <slot />
+  </div>
+  <p class="cta-email">or write to <a href={href}>{email}</a></p>
+</div>

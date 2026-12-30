@@ -1,0 +1,38 @@
+---
+// Traces run down from the top. Most stop early, a few reach "candidates",
+// fewer reach "verified". Shape only: this is not measured data.
+const COUNT = 31;
+const verified = new Set([9, 22]);
+const candidates = new Set([4, 13, 17, 27]);
+const traces = Array.from({ length: COUNT }, (_, i) => {
+  const x = 10 + i * (300 / (COUNT - 1));
+  const kind = verified.has(i) ? "verified" : candidates.has(i) ? "candidate" : "dead";
+  const depth = kind === "verified" ? 262 : kind === "candidate" ? 162 : 22 + ((i * 37) % 62);
+  return { x, kind, depth };
+});
+---
+
+<figure class="funnel">
+  <div class="funnel-body">
+    <ol class="funnel-stages">
+      <li><strong>Many paths tried</strong><span>Most are dead ends</span></li>
+      <li><strong>Candidates</strong><span>Worth a deeper look</span></li>
+      <li><strong>Verified findings</strong><span>Replayed and confirmed</span></li>
+    </ol>
+    <svg viewBox="0 0 320 300" preserveAspectRatio="none" aria-hidden="true">
+      {
+        traces.map(({ x, kind, depth }) => (
+          <line x1={x} y1="0" x2={x} y2={depth} class={kind} vector-effect="non-scaling-stroke" />
+        ))
+      }
+    </svg>
+    <div class="funnel-marks" aria-hidden="true">
+      {
+        traces.map(({ x, kind, depth }) => (
+          <i class={kind} style={`left:${(x / 320) * 100}%;top:${(depth / 300) * 100}%`} />
+        ))
+      }
+    </div>
+  </div>
+  <figcaption>How a search narrows. Illustrative, not measured results.</figcaption>
+</figure>
