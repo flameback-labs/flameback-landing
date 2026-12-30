@@ -331,3 +331,4 @@ body {
 .callout { background: var(--ink); color: var(--on-dark); border-left: 4px solid var(--gold); padding: 20px 24px; margin-top: 24px; font-size: 17px; line-height: 1.55; }
 .callout a { color: inherit; }
 .callout-next { margin-top: 24px; font-size: 21px; line-height: 1.4; font-weight: 600; color: var(--ink); }
+.quote-grid > .three-col { grid-column: 1 / -1; margin-top: 0; }
