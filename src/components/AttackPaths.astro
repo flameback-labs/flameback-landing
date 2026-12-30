@@ -1,16 +1,16 @@
 ---
-// One illustrative night fuzzing an image parser: what was tried and how each path ended.
+// One illustrative night fuzzing a customer API: what was tried and how each path ended.
 const paths = [
-  { steps: ["Send random bytes", "Parser rejects them"], end: "Dead end", kind: "dead" },
-  { steps: ["Claim a gigantic image", "Size check catches it"], end: "Dead end", kind: "dead" },
-  { steps: ["Nest files inside files", "Crashes once", "Replay is clean"], end: "Dropped", kind: "lead" },
-  { steps: ["Read the code", "Spot an unchecked length", "Craft a file", "Crash replays"], end: "Proven", kind: "hit" },
-  { steps: ["Cut the file off halfway", "Handled"], end: "Dead end", kind: "dead" },
+  { steps: ["Change the invoice number", "Blocked"], end: "Dead end", kind: "dead" },
+  { steps: ["Reuse an expired login", "Rejected"], end: "Dead end", kind: "dead" },
+  { steps: ["Send two refunds at once", "Pays twice", "Replay is clean"], end: "Dropped", kind: "lead" },
+  { steps: ["Read the code", "Spot an unchecked export", "Pull another customer’s invoices", "Replay confirms it"], end: "Proven", kind: "hit" },
+  { steps: ["Hide a query in the search box", "Handled"], end: "Dead end", kind: "dead" },
 ];
 ---
 
 <figure class="paths">
-  <p class="tag">One night fuzzing an image parser · Example</p>
+  <p class="tag">One night fuzzing a customer API · Example</p>
   <ol>
     {
       paths.map(({ steps, end, kind }) => (

@@ -1,11 +1,11 @@
 ---
-const attacks = ["Malformed input", "Memory bugs", "Race conditions", "Login bypass", "Injection", "Number overflows", "Logic flaws"];
-const holds = ["Parsers", "APIs", "Services"];
+const attacks = ["Malformed input", "Broken access", "Race conditions", "Login bypass", "Injection", "Memory bugs", "Logic flaws"];
+const holds = ["Logins", "APIs", "Services"];
 const ys = attacks.map((_, i) => ((i + 0.5) / attacks.length) * 100);
 const through = new Set([1, 4]);
 ---
 
-<div class="swarm" role="img" aria-label="Seven kinds of attack converge on one codebase with parsers, APIs and services. Two of them get through.">
+<div class="swarm" role="img" aria-label="Seven kinds of attack converge on one codebase with logins, APIs and services. Two of them get through.">
   <ul>
     {attacks.map((name, i) => <li class={through.has(i) ? "hit" : undefined}>{name}</li>)}
   </ul>

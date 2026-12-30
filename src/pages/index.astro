@@ -117,7 +117,7 @@ import Swarm from "../components/Swarm.astro";
         <li>
           <div class="step-head"><span>03</span><svg viewBox="0 0 44 44" fill="none" stroke="#0E0E12" stroke-width="2" aria-hidden="true"><path d="M22 3L39 10V24L22 41 5 24V10z" /><path d="M14 21l6 6 11-12" stroke="#9E1124" stroke-width="3.5" /></svg></div>
           <h3>Verify</h3>
-          <p>Every crash is replayed. No proof, no report.</p>
+          <p>Every finding is replayed. No proof, no report.</p>
         </li>
         <li>
           <div class="step-head"><span>04</span><svg viewBox="0 0 44 44" fill="none" stroke="#0E0E12" stroke-width="2" aria-hidden="true"><path d="M37 14A17 17 0 1 0 39 25" /><path d="M39 4V15H28" stroke="#9E1124" /><path d="M22 16l6 6-6 6-6-6z" fill="#C29434" stroke="none" /></svg></div>
@@ -129,16 +129,16 @@ import Swarm from "../components/Swarm.astro";
         <AttackPaths />
         <aside class="finding" aria-label="Illustrative example of a finding">
           <p class="tag">Illustrative finding · Example</p>
-          <h3>Crafted image crashes the upload service</h3>
+          <h3>One customer can download another’s invoices</h3>
           <dl>
             <dt>Status</dt>
             <dd>Reproduced on replay</dd>
             <dt>Steps</dt>
-            <dd>The file header claims more data than the file holds. The parser trusts it and writes past the end of its buffer.</dd>
+            <dd>The invoice page checks who owns the invoice. The PDF export doesn’t. Log in as any customer, change the account number, and download.</dd>
             <dt>Impact</dt>
-            <dd>Anyone who can upload an image can take the service down, and may be able to run their own code.</dd>
+            <dd>Any customer can read every other customer’s billing details.</dd>
             <dt>Suggested fix</dt>
-            <dd>Check the claimed length against the real one before copying.</dd>
+            <dd>Run the same owner check on the export, and add a test for it.</dd>
           </dl>
         </aside>
       </div>
