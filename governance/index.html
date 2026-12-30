@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Authorized Use &amp; Governance — Flameback Labs</title>
+<meta name="description" content="Flameback Labs authorized-use controls, customer vetting, strict target scoping, data isolation, and responsible vulnerability disclosure." />
+<link rel="icon" type="image/png" href="/assets/favicon-32.png" />
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon-180.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="geo-grid">
+
+  <header>
+    <div class="nav-inner">
+      <a href="/" class="nav-logo"><img src="/assets/lockup-light.png" alt="Flameback Labs" /></a>
+      <button class="mobile-toggle mono" onclick="document.getElementById('navLinks').classList.toggle('open')">Menu</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="/research/">Research</a>
+        <a href="/deployments/">Deployments</a>
+        <a href="/governance/" class="active">Governance</a>
+        <a href="/company/">Company</a>
+        <a href="mailto:founders@flamebacklabs.com?subject=Flameback%20Labs%20%E2%80%94%20Governance%20Inquiry" class="btn-chamfer btn-ink">Request Access</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="sub-hero">
+      <div class="container">
+        <div class="eyebrow mono">Authorized Use &amp; Governance</div>
+        <h1>Unrestricted testing.<br /><span class="accent">Strictly controlled access.</span></h1>
+        <p class="hero-lead">
+          Effective red-teaming models cannot self-censor during an evaluation—which is precisely why access must be governed at the organizational and infrastructure layer rather than through brittle prompt filters.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-kicker mono">Operational Safeguards</div>
+        <h2>Four non-negotiable rules governing every Flameback deployment.</h2>
+
+        <div class="two-col">
+          <article class="panel">
+            <div class="panel-num mono">RULE 01 / VETTED DISTRIBUTION</div>
+            <h3>No anonymous or self-serve public access</h3>
+            <p>
+              Flameback models are never exposed behind unvetted consumer sign-ups or anonymous API keys. Every customer undergoes organizational verification, legal contracting, and executive security sponsorship prior to provisioning.
+            </p>
+          </article>
+
+          <article class="panel gold-top">
+            <div class="panel-num mono">RULE 02 / EXPLICIT TARGET SCOPING</div>
+            <h3>Authorized assets only</h3>
+            <p>
+              Every engagement operates under written Rules of Engagement defining explicit target domains, staging clusters, model endpoints, and repositories owned or legally controlled by the customer.
+            </p>
+          </article>
+
+          <article class="panel ink-top">
+            <div class="panel-num mono">RULE 03 / STRICT DATA ISOLATION</div>
+            <h3>Zero cross-tenant training</h3>
+            <p>
+              Customer source code, vulnerability findings, and evaluation telemetry remain strictly isolated inside the customer’s deployment boundary. We never train shared models on customer-confidential vulnerability data.
+            </p>
+          </article>
+
+          <article class="panel">
+            <div class="panel-num mono">RULE 04 / AUDITABILITY &amp; COMPLIANCE</div>
+            <h3>Full cryptographic &amp; execution logging</h3>
+            <p>
+              Every adversarial trajectory, tool invocation, and escalation event is logged with immutable timestamps and attribution—supporting SOC 2, ISO 27001, internal risk committees, and frontier model partner audit requirements.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="white-band">
+      <div class="container">
+        <div class="section-kicker mono">Partner &amp; Responsible Disclosure Posture</div>
+        <h2>Aligned with defenders and foundational model laboratories.</h2>
+        <p class="section-intro">
+          Our governance model is intentionally structured so that both enterprise security leadership and frontier AI partners can audit how models are accessed, scoped, and contained.
+        </p>
+
+        <div class="comp-wrap" style="margin-top: 0;">
+          <table>
+            <thead>
+              <tr>
+                <th>Control Domain</th>
+                <th>Flameback Standard</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="dim">Customer Onboarding</td>
+                <td class="fb">KYB verification, signed MSA &amp; Rules of Engagement, designated customer security contact</td>
+              </tr>
+              <tr>
+                <td class="dim">Network Containment</td>
+                <td class="fb">VPC egress allowlisting restricting model traffic strictly to authorized target endpoints</td>
+              </tr>
+              <tr>
+                <td class="dim">Partner Model Access</td>
+                <td class="fb">Contractual pass-through of frontier lab acceptable-use policies, audit hooks, and kill-switch controls</td>
+              </tr>
+              <tr>
+                <td class="dim">Vulnerability Disclosure</td>
+                <td class="fb">Findings discovered in third-party open-source or upstream components follow coordinated disclosure timelines</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-cta">
+        <div>
+          <h2>Security review or partner governance questions?</h2>
+          <p>We provide our Rules of Engagement template, VPC reference architecture, and security documentation directly during evaluation.</p>
+        </div>
+        <div class="footer-right">
+          <div class="footer-logo"><img src="/assets/lockup-dark.png" alt="Flameback Labs" /></div>
+          <a href="mailto:founders@flamebacklabs.com?subject=Flameback%20Labs%20%E2%80%94%20Security%20%26%20Governance" class="btn-chamfer btn-crimson">Contact Security Team</a>
+          <a href="mailto:founders@flamebacklabs.com" class="footer-email mono">founders@flamebacklabs.com</a>
+        </div>
+      </div>
+      <div class="footer-nav mono">
+        <a href="/">Home</a>
+        <a href="/research/">Research</a>
+        <a href="/deployments/">Deployments</a>
+        <a href="/governance/">Governance</a>
+        <a href="/company/">Company</a>
+      </div>
+      <div class="footer-bottom mono">
+        <span>© 2026 Flameback Labs, Inc.</span>
+        <span>flamebacklabs.com · flamebackresearch.com</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

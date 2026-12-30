@@ -4,346 +4,28 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Flameback Labs — Specialized Models for Automated Red Teaming</title>
-<meta name="description" content="Specialized, kernel-optimized models for automated red teaming. Domain fine-tuning, LoRA adapters, and reinforcement learning built for continuous security evaluation at scale." />
-<link rel="icon" type="image/png" href="assets/favicon-32.png" />
-<link rel="apple-touch-icon" href="assets/apple-touch-icon-180.png" />
+<meta name="description" content="Specialized, kernel-optimized models for automated red teaming, paired with forward-deployed security engineering and escalation to partner frontier cyber models." />
+<link rel="icon" type="image/png" href="/assets/favicon-32.png" />
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon-180.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-<style>
-  :root {
-    --paper: #FAF9F6;
-    --surface: #F2F0EA;
-    --white: #FFFFFF;
-    --ink: #0E0E12;
-    --ink-soft: #27272A;
-    --muted: #52525B;
-    --line: #E2DFD7;
-    --line-strong: #CCC8BD;
-    --crimson: #9E1124;
-    --crimson-dark: #780917;
-    --gold: #C29434;
-    --gold-grad: linear-gradient(135deg, #B08630 0%, #E6C46A 28%, #C29434 50%, #86601A 78%, #B88E36 100%);
-    --obsidian: #0B0B0D;
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    background: var(--paper);
-    color: var(--ink);
-    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
-  .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
-
-  .geo-grid {
-    background-image:
-      linear-gradient(to right, rgba(14, 14, 18, 0.036) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(14, 14, 18, 0.036) 1px, transparent 1px);
-    background-size: 64px 64px;
-  }
-
-  .container { max-width: 1140px; margin: 0 auto; padding: 0 40px; }
-
-  /* Sticky Navbar */
-  header {
-    position: sticky; top: 0; z-index: 50;
-    background: rgba(250, 249, 246, 0.92);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--line);
-  }
-  .nav-inner {
-    max-width: 1140px; margin: 0 auto; padding: 16px 40px;
-    display: flex; align-items: center; justify-content: space-between; gap: 24px;
-  }
-  .nav-logo { display: inline-flex; align-items: center; text-decoration: none; }
-  .nav-logo img { height: 36px; display: block; }
-  .nav-links { display: flex; align-items: center; gap: 32px; font-size: 13px; color: var(--muted); font-weight: 500; }
-  .nav-links a { text-decoration: none; color: inherit; transition: color 0.15s ease; }
-  .nav-links a:hover { color: var(--ink); }
-
-  .btn-chamfer {
-    display: inline-flex; align-items: center; gap: 8px;
-    text-decoration: none; font-size: 11px; font-weight: 600;
-    letter-spacing: 0.1em; text-transform: uppercase;
-    padding: 11px 20px; border: none; cursor: pointer;
-    clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px));
-    transition: transform 0.15s ease, opacity 0.15s ease;
-  }
-  .btn-chamfer:hover { opacity: 0.92; transform: translateY(-1px); }
-  .btn-ink { background: var(--ink); color: var(--paper) !important; }
-  .btn-crimson { background: var(--crimson); color: #fff !important; }
-  .btn-outline {
-    display: inline-flex; align-items: center; gap: 8px;
-    text-decoration: none; font-size: 11px; font-weight: 600;
-    letter-spacing: 0.1em; text-transform: uppercase;
-    padding: 10px 20px; border: 1px solid var(--ink); color: var(--ink);
-    background: transparent; transition: background 0.15s ease, color 0.15s ease;
-  }
-  .btn-outline:hover { background: var(--ink); color: var(--paper); }
-
-  /* Hero */
-  .hero { padding: 80px 0 68px; }
-  .hero-grid {
-    display: grid; grid-template-columns: 1.28fr 0.72fr; gap: 56px; align-items: center;
-  }
-  .eyebrow {
-    display: inline-flex; align-items: center; gap: 12px;
-    font-size: 11px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;
-    color: var(--crimson); margin-bottom: 22px;
-  }
-  .eyebrow::before { content: ""; width: 24px; height: 2px; background: var(--crimson); }
-  .hero h1 {
-    font-size: clamp(38px, 4.8vw, 54px);
-    line-height: 1.06;
-    font-weight: 600;
-    letter-spacing: -0.032em;
-    margin-bottom: 24px;
-  }
-  .hero h1 .accent { color: var(--crimson); }
-  .hero-lead {
-    font-size: 17px; line-height: 1.65; color: var(--muted);
-    max-width: 540px; margin-bottom: 34px;
-  }
-  .hero-lead strong { color: var(--ink); font-weight: 600; }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
-
-  .specimen {
-    position: relative;
-    background: var(--white);
-    border: 1px solid var(--line);
-    padding: 36px 32px 24px;
-    clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 26px 100%, 0 calc(100% - 26px));
-  }
-  .specimen::before {
-    content: ""; position: absolute; top: 0; right: 0; width: 26px; height: 26px;
-    background: var(--gold-grad);
-    clip-path: polygon(0 0, 100% 100%, 100% 0);
-  }
-  .specimen-img { display: flex; align-items: center; justify-content: center; padding: 14px 0 26px; }
-  .specimen-img img { width: 100%; max-width: 235px; display: block; }
-  .specimen-foot {
-    border-top: 1px solid var(--line);
-    padding-top: 14px;
-    display: flex; justify-content: space-between; align-items: center;
-    font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
-  }
-  .specimen-foot span.dot-live {
-    display: inline-flex; align-items: center; gap: 6px; color: var(--crimson); font-weight: 600;
-  }
-  .specimen-foot span.dot-live::before {
-    content: ""; width: 6px; height: 6px; background: var(--crimson); display: inline-block;
-  }
-
-  /* Metrics Bar */
-  .metrics { margin-bottom: 80px; }
-  .metrics-inner {
-    display: grid; grid-template-columns: repeat(3, 1fr);
-    border-top: 2px solid var(--ink);
-    border-bottom: 1px solid var(--line);
-    background: var(--white);
-  }
-  .metric { padding: 26px 30px; border-right: 1px solid var(--line); }
-  .metric:last-child { border-right: none; }
-  .metric-val { font-size: 30px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; }
-  .metric-val .gold-text {
-    background: var(--gold-grad);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-  .metric-lbl { font-size: 13px; color: var(--muted); margin-top: 8px; }
-
-  /* Quote + Swarm Visual Band */
-  .quote-band {
-    background: var(--surface);
-    border-top: 2px solid var(--ink);
-    border-bottom: 1px solid var(--line);
-    padding: 72px 0;
-  }
-  .quote-grid {
-    display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 48px; align-items: center;
-  }
-  .quote-wrap {
-    padding-left: 32px;
-    border-left: 3px solid var(--crimson);
-  }
-  .quote-kicker {
-    font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
-    color: var(--gold); margin-bottom: 18px;
-  }
-  .quote-text {
-    font-size: clamp(20px, 2.3vw, 27px);
-    line-height: 1.4;
-    font-weight: 500;
-    letter-spacing: -0.018em;
-    color: var(--ink);
-    margin-bottom: 24px;
-  }
-  .quote-text strong { font-weight: 600; color: var(--crimson); }
-  .quote-attr {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 12px; padding-top: 18px;
-    border-top: 1px solid var(--line-strong);
-    font-size: 12px; color: var(--muted);
-  }
-  .quote-attr .speaker { color: var(--ink); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
-  .quote-bridge {
-    margin-top: 22px; font-size: 13.5px; color: var(--ink-soft);
-    display: inline-flex; align-items: center; gap: 10px;
-  }
-  .quote-bridge::before { content: "//"; color: var(--crimson); font-weight: 600; }
-
-  .visual-frame {
-    background: var(--white);
-    border: 1px solid var(--line-strong);
-    padding: 20px;
-  }
-  .visual-cap {
-    margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line);
-    display: flex; justify-content: space-between;
-    font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
-  }
-
-  /* Thesis Section */
-  .section { padding: 84px 0; }
-  .section-kicker {
-    font-size: 11px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;
-    color: var(--gold); margin-bottom: 12px;
-  }
-  .section h2 {
-    font-size: clamp(27px, 3.1vw, 37px); line-height: 1.15;
-    font-weight: 600; letter-spacing: -0.025em; max-width: 720px; margin-bottom: 40px;
-  }
-  .three-col {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px;
-  }
-  .panel {
-    background: var(--white);
-    border: 1px solid var(--line);
-    padding: 30px 26px;
-    position: relative;
-    display: flex; flex-direction: column;
-  }
-  .panel::before {
-    content: ""; position: absolute; top: 0; left: 0; width: 44px; height: 3px; background: var(--crimson);
-  }
-  .panel.gold-top::before { background: var(--gold-grad); }
-  .panel.ink-top::before { background: var(--ink); }
-  .panel-num {
-    font-size: 10.5px; font-weight: 600; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 12px;
-  }
-  .panel h3 { font-size: 19px; font-weight: 600; letter-spacing: -0.015em; margin-bottom: 12px; line-height: 1.25; }
-  .panel p { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
-  .panel p:last-child { margin-bottom: 0; }
-  .panel p strong { color: var(--ink); font-weight: 600; }
-
-  /* Market Gap Frontier Visual */
-  .frontier-box {
-    margin-top: 36px;
-    background: var(--white);
-    border: 1px solid var(--line);
-    padding: 32px 36px 26px;
-    display: grid; grid-template-columns: 0.72fr 1.28fr; gap: 40px; align-items: center;
-  }
-  .frontier-copy h3 { font-size: 20px; font-weight: 600; letter-spacing: -0.015em; margin-bottom: 12px; }
-  .frontier-copy p { font-size: 14px; color: var(--muted); margin-bottom: 16px; }
-  .legend { display: flex; flex-direction: column; gap: 8px; font-size: 12px; color: var(--ink-soft); }
-  .legend-item { display: flex; align-items: center; gap: 10px; }
-  .swatch-sq { width: 10px; height: 10px; display: inline-block; flex-shrink: 0; }
-
-  /* Architecture Section */
-  .arch-band {
-    background: var(--white);
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    padding: 84px 0;
-  }
-  .steps {
-    display: grid; grid-template-columns: repeat(3, 1fr);
-    border: 1px solid var(--line);
-    background: var(--paper);
-  }
-  .step { padding: 32px 28px; border-right: 1px solid var(--line); }
-  .step:last-child { border-right: none; }
-  .step-head {
-    display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px;
-  }
-  .step-tag {
-    display: inline-block; font-size: 10px; font-weight: 600; letter-spacing: 0.12em;
-    text-transform: uppercase; padding: 4px 10px;
-    background: var(--ink); color: var(--paper);
-  }
-  .step-glyph { width: 42px; height: 42px; display: block; }
-  .step h3 { font-size: 18px; font-weight: 600; margin-bottom: 10px; letter-spacing: -0.01em; }
-  .step p { font-size: 13.5px; color: var(--muted); }
-
-  /* Comparison Table */
-  .comp-wrap { margin-top: 48px; overflow-x: auto; }
-  table {
-    width: 100%; border-collapse: collapse; background: var(--paper);
-    border: 1px solid var(--line); font-size: 13.5px;
-  }
-  th, td { padding: 16px 20px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
-  th {
-    font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase;
-    font-weight: 600; color: var(--muted); background: var(--surface);
-  }
-  th.fb-col { color: var(--crimson); }
-  td.dim { font-weight: 600; color: var(--ink); width: 19%; }
-  td.inc { color: var(--muted); width: 27%; }
-  td.fb { color: var(--ink); font-weight: 500; background: var(--white); width: 27%; }
-
-  /* Obsidian Closing Footer */
-  footer {
-    background: var(--obsidian);
-    color: #F8F8FA;
-    padding: 84px 0 48px;
-    border-top: 3px solid var(--crimson);
-  }
-  .footer-cta {
-    display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 48px; align-items: center;
-    padding-bottom: 56px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  }
-  .footer-cta h2 {
-    font-size: clamp(28px, 3.4vw, 40px); font-weight: 600; letter-spacing: -0.025em;
-    line-height: 1.12; margin-bottom: 14px;
-  }
-  .footer-cta p { font-size: 15px; color: #A1A1AA; max-width: 500px; }
-  .footer-right { display: flex; flex-direction: column; align-items: flex-end; gap: 18px; }
-  .footer-logo img { height: 52px; display: block; }
-  .footer-email { font-size: 13px; color: #E6C46A; text-decoration: none; letter-spacing: 0.04em; }
-  .footer-bottom {
-    padding-top: 28px;
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-    gap: 16px; font-size: 12px; color: #71717A;
-  }
-
-  @media (max-width: 920px) {
-    .container, .nav-inner { padding-left: 22px; padding-right: 22px; }
-    .hero-grid, .quote-grid, .three-col, .frontier-box, .steps, .metrics-inner, .footer-cta {
-      grid-template-columns: 1fr;
-    }
-    .metric, .step { border-right: none; border-bottom: 1px solid var(--line); }
-    .nav-links { display: none; }
-    .footer-right { align-items: flex-start; }
-  }
-</style>
+<link rel="stylesheet" href="/styles.css" />
 </head>
 <body class="geo-grid">
 
   <header>
     <div class="nav-inner">
-      <a href="#" class="nav-logo">
-        <img src="assets/lockup-light.png" alt="Flameback Labs" />
+      <a href="/" class="nav-logo">
+        <img src="/assets/lockup-light.png" alt="Flameback Labs" />
       </a>
-      <nav class="nav-links">
-        <a href="#asymmetry">Asymmetry</a>
-        <a href="#thesis">Approach</a>
-        <a href="#architecture">Architecture</a>
-        <a href="mailto:founders@flamebacklabs.com" class="btn-chamfer btn-ink">Request Access</a>
+      <button class="mobile-toggle mono" onclick="document.getElementById('navLinks').classList.toggle('open')">Menu</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="/research/">Research</a>
+        <a href="/deployments/">Deployments</a>
+        <a href="/governance/">Governance</a>
+        <a href="/company/">Company</a>
+        <a href="mailto:founders@flamebacklabs.com?subject=Flameback%20Labs%20%E2%80%94%20Evaluation%20Access" class="btn-chamfer btn-ink">Request Access</a>
       </nav>
     </div>
   </header>
@@ -355,17 +37,17 @@
           <div class="eyebrow mono">Adversarial AI Research</div>
           <h1>Specialized models for<br /><span class="accent">automated red teaming.</span></h1>
           <p class="hero-lead">
-            Purpose-built, domain-trained security models engineered to run <strong>billion-token nightly evaluations</strong> across production models, autonomous agents, and enterprise infrastructure—without policy refusals or frontier API pricing.
+            Flameback builds <strong>cyber-trained, kernel-optimized models</strong> designed to run billion-token nightly security evaluations across AI agents, applications, and infrastructure—paired with <strong>forward-deployed security engineering</strong> and escalation to partner frontier cyber models.
           </p>
           <div class="hero-actions">
-            <a href="mailto:founders@flamebacklabs.com?subject=Flameback%20Labs%20%E2%80%94%20Evaluation%20Access" class="btn-chamfer btn-crimson">Request Access</a>
-            <a href="#thesis" class="btn-outline">Our Approach</a>
+            <a href="mailto:founders@flamebacklabs.com?subject=Flameback%20Labs%20%E2%80%94%20Design%20Partner" class="btn-chamfer btn-crimson">Request Access</a>
+            <a href="/research/" class="btn-outline">Explore Research</a>
           </div>
         </div>
 
         <div class="specimen">
           <div class="specimen-img">
-            <img src="assets/icon-light.png" alt="Flameback Labs Emblem" />
+            <img src="/assets/icon-light.png" alt="Flameback Labs Emblem" />
           </div>
           <div class="specimen-foot mono">
             <span>FLAMEBACK LABS</span>
@@ -380,21 +62,21 @@
         <div class="metrics-inner">
           <div class="metric">
             <div class="metric-val mono">1B<span class="gold-text">+</span></div>
-            <div class="metric-lbl">Tokens per nightly adversarial evaluation</div>
+            <div class="metric-lbl">Tokens per nightly automated security sweep</div>
           </div>
           <div class="metric">
-            <div class="metric-val mono">0<span class="gold-text">%</span></div>
-            <div class="metric-lbl">Refusal rate on authorized security targets</div>
+            <div class="metric-val">Two-Tier <span class="gold-text">Stack</span></div>
+            <div class="metric-lbl">Flameback swarms for the 99% + frontier cyber escalation</div>
           </div>
           <div class="metric">
-            <div class="metric-val">Cyber <span class="gold-text">RL + Kernels</span></div>
-            <div class="metric-lbl">Domain post-training on custom GPU inference kernels</div>
+            <div class="metric-val">VPC <span class="gold-text">&amp; FDE</span></div>
+            <div class="metric-lbl">Authorized deployment with forward-deployed engineering</div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="quote-band" id="asymmetry">
+    <section class="surface-band" id="asymmetry">
       <div class="container quote-grid">
         <div class="quote-wrap">
           <div class="quote-kicker mono">The Core Asymmetry</div>
@@ -406,11 +88,10 @@
             <div class="mono">No Priors · December 2026</div>
           </div>
           <div class="quote-bridge mono">
-            Delivering that asymmetry requires models trained and priced specifically for security evaluation.
+            Achieving that asymmetry requires specialized swarm models working alongside frontier reasoning.
           </div>
         </div>
 
-        <!-- Visual 1: Geometric Asymmetric Swarm Schematic -->
         <div class="visual-frame">
           <svg viewBox="0 0 360 250" style="width:100%;height:auto;display:block;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Asymmetric swarm architecture diagram">
             <defs>
@@ -427,7 +108,6 @@
             </defs>
             <rect width="360" height="250" fill="#FAF9F6"/>
             <rect width="360" height="250" fill="url(#smallGrid)"/>
-
             <g stroke-width="1.1" fill="none">
               <path d="M 68 42 L 175 68 L 284 125" stroke="#C29434" stroke-opacity="0.75"/>
               <path d="M 48 76 L 160 92 L 284 125" stroke="#0E0E12" stroke-opacity="0.35"/>
@@ -437,7 +117,6 @@
               <path d="M 56 196 L 172 178 L 284 125" stroke="#9E1124" stroke-width="1.6"/>
               <path d="M 96 218 L 194 192 L 284 125" stroke="#C29434" stroke-opacity="0.7"/>
             </g>
-
             <g>
               <polygon points="68,34 76,42 68,50 60,42" fill="url(#goldSheen)"/>
               <polygon points="48,69 55,76 48,83 41,76" fill="#0E0E12"/>
@@ -451,7 +130,6 @@
               <rect x="166" y="128" width="8" height="8" fill="#FAF9F6" stroke="#0E0E12" stroke-width="1.5"/>
               <rect x="168" y="174" width="8" height="8" fill="#9E1124"/>
             </g>
-
             <g transform="translate(284, 125)">
               <polygon points="-28,-42 28,-42 42,-28 42,28 28,42 -28,42 -42,28 -42,-28" fill="#FFFFFF" stroke="#0E0E12" stroke-width="2"/>
               <polygon points="-18,-27 18,-27 27,-18 27,18 18,27 -18,27 -27,18 -27,-18" fill="none" stroke="#E2DFD7" stroke-width="1.2" stroke-dasharray="4 3"/>
@@ -460,7 +138,6 @@
               <circle cx="0" cy="0" r="6" fill="#0E0E12"/>
               <text x="0" y="60" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#52525B" letter-spacing="1">TARGET SYSTEM</text>
             </g>
-
             <text x="18" y="20" font-family="JetBrains Mono, monospace" font-size="9" fill="#9E1124" font-weight="600" letter-spacing="1">EVALUATION SWARM (N → ∞)</text>
           </svg>
           <div class="visual-cap mono">
@@ -473,56 +150,58 @@
 
     <section class="section" id="thesis">
       <div class="container">
-        <div class="section-kicker mono">Structural Market Gap</div>
-        <h2>Automated red teaming requires capabilities that existing providers are not structured to deliver.</h2>
+        <div class="section-kicker mono">Built to Complement Frontier Models</div>
+        <h2>Three layers required for continuous automated red teaming in production.</h2>
 
         <div class="three-col">
           <article class="panel">
-            <div class="panel-num mono">01 / ACCESS &amp; REPUTATIONAL RISK</div>
-            <h3>General-purpose models are constrained by design</h3>
+            <div class="panel-num mono">01 / AUTHORIZED DISTRIBUTION &amp; FDE</div>
+            <h3>Forward-deployed into enterprise stacks</h3>
             <p>
-              Major model providers cannot tightly verify every downstream user on general-purpose APIs—and cannot accept the reputational or regulatory exposure of broadly accessible offensive capability.
+              Foundational AI labs focus on frontier research—not vetting every enterprise deployment, wiring into legacy VPCs, or staffing high-touch customer security engineering.
             </p>
             <p>
-              As a result, public models enforce broad refusal boundaries that interrupt adversarial testing. <strong>Flameback distributes exclusively to vetted, authorized security teams</strong>—ensuring uninterrupted evaluation against your own systems.
+              <strong>Flameback handles strict access vetting, scoped authorization, and hands-on forward deployment</strong> inside your infrastructure—serving as a trusted operational layer for both our models and partner frontier cyber models.
             </p>
+            <a href="/deployments/" class="panel-link mono">Enterprise Deployments →</a>
           </article>
 
           <article class="panel gold-top">
-            <div class="panel-num mono">02 / FRONTIER CYBER ECONOMICS</div>
-            <h3>Frontier cyber models are priced out of continuous scale</h3>
+            <div class="panel-num mono">02 / HIGH-THROUGHPUT SWARM LAYER</div>
+            <h3>Specialized models for the 99%</h3>
             <p>
-              Even where frontier laboratories maintain high-capability cyber models under restricted access, flagship token margins make running <strong>billion-token nightly evaluations</strong> economically unviable.
+              Running billion-token nightly reconnaissance and fuzzing directly on flagship reasoning models is economically prohibitive and wastes frontier capacity on routine search.
             </p>
             <p>
-              <strong>Our specialized inference stack and custom GPU kernels</strong> are engineered from first principles for sustained, high-throughput security workloads at a fraction of frontier pricing.
+              <strong>Our compact, kernel-optimized models absorb continuous high-volume probing</strong> at swarm unit economics, surfacing high-signal candidate vulnerabilities before escalating the hardest paths.
             </p>
+            <a href="/research/" class="panel-link mono">Kernel Autoresearch →</a>
           </article>
 
           <article class="panel ink-top">
-            <div class="panel-num mono">03 / BEYOND COMMODITY INFERENCE</div>
-            <h3>Cyber fine-tuning, LoRA adapters &amp; RL included</h3>
+            <div class="panel-num mono">03 / CYBER POST-TRAINING &amp; ESCALATION</div>
+            <h3>Fine-tuning, LoRA adapters &amp; Cyber RL</h3>
             <p>
-              Low-cost inference providers serve unmodified open-weight generalists. Inexpensive tokens yield little security value when the underlying model lacks multi-step offensive reasoning.
+              Unmodified low-cost inference endpoints serve generic open weights that lack multi-step offensive reasoning or consistent behavior across specialized security surfaces.
             </p>
             <p>
-              <strong>We combine bare-metal inference efficiency with dedicated cyber fine-tuning, task-specific LoRA adapters, and reinforcement learning</strong>—optimizing for verified findings per dollar.
+              <strong>We pair dedicated cyber fine-tuning, modular LoRA adapters, and reinforcement learning</strong> with seamless escalation to restricted frontier cyber models on complex targets.
             </p>
+            <a href="/research/" class="panel-link mono">Model Architecture →</a>
           </article>
         </div>
 
-        <!-- Visual 2: Market Gap / Tradeoff Frontier Chart -->
         <div class="frontier-box">
           <div class="frontier-copy">
             <div class="section-kicker mono">Fig 02 · The Capability–Cost Frontier</div>
             <h3>Specialized cyber capability at swarm economics.</h3>
             <p>
-              Security teams currently face an artificial tradeoff: expensive frontier models that cannot be run continuously, or low-cost commodity endpoints that lack domain-specific adversarial post-training.
+              Flameback bridges the gap between high-margin frontier cyber models and stock commodity endpoints—and orchestrates directly with frontier partner models where apex reasoning adds the highest leverage.
             </p>
             <div class="legend mono">
               <div class="legend-item"><span class="swatch-sq" style="background:#9E1124;"></span>Flameback Labs (Cyber RL + Custom Kernels)</div>
               <div class="legend-item"><span class="swatch-sq" style="background:#C29434;"></span>Efficiency Frontier Shift via Autoresearch</div>
-              <div class="legend-item"><span class="swatch-sq" style="background:#A1A1AA;"></span>Existing Market Alternatives</div>
+              <div class="legend-item"><span class="swatch-sq" style="background:#A1A1AA;"></span>Single-Tier Market Approaches</div>
             </div>
           </div>
 
@@ -536,34 +215,25 @@
                 </linearGradient>
               </defs>
               <rect width="580" height="330" fill="#FAF9F6" stroke="#E2DFD7"/>
-
               <line x1="64" y1="158" x2="552" y2="158" stroke="#E2DFD7" stroke-dasharray="4 4"/>
               <line x1="308" y1="24" x2="308" y2="286" stroke="#E2DFD7" stroke-dasharray="4 4"/>
               <rect x="308" y="24" width="244" height="134" fill="#9E1124" fill-opacity="0.045"/>
-
               <line x1="64" y1="286" x2="552" y2="286" stroke="#0E0E12" stroke-width="1.5"/>
               <line x1="64" y1="24" x2="64" y2="286" stroke="#0E0E12" stroke-width="1.5"/>
-
               <text x="308" y="314" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#52525B" letter-spacing="1">THROUGHPUT PER DOLLAR (SWARM ECONOMICS) →</text>
               <text x="22" y="155" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#52525B" letter-spacing="1" transform="rotate(-90 22 155)">UNRESTRICTED CYBER CAPABILITY →</text>
-
               <path d="M 116 74 Q 158 214 468 224" fill="none" stroke="#A1A1AA" stroke-width="1.5" stroke-dasharray="5 4"/>
-
               <path d="M 272 186 L 464 96" fill="none" stroke="url(#goldCurve)" stroke-width="2.2"/>
               <polygon points="471,92 458,92 464,102" fill="#C29434"/>
-
               <circle cx="116" cy="74" r="6" fill="#71717A"/>
               <text x="132" y="69" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#27272A">Frontier Cyber Models</text>
-              <text x="132" y="84" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#71717A">Capable, cost-prohibitive at scale</text>
-
+              <text x="132" y="84" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#71717A">Apex escalation tier (1%)</text>
               <circle cx="144" cy="218" r="6" fill="#A1A1AA"/>
-              <text x="82" y="246" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#52525B">General Frontier APIs</text>
+              <text x="82" y="246" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#52525B">General Public APIs</text>
               <text x="82" y="261" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#71717A">High cost, broad refusal filters</text>
-
               <circle cx="468" cy="224" r="6" fill="#A1A1AA"/>
               <text x="536" y="248" text-anchor="end" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#52525B">Commodity Inference APIs</text>
               <text x="536" y="263" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#71717A">Base weights, minimal cyber RL</text>
-
               <text x="536" y="46" text-anchor="end" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#9E1124">FLAMEBACK LABS</text>
               <text x="536" y="61" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#0E0E12">Cyber RL/LoRA + Custom Kernels</text>
               <g transform="translate(486, 86)">
@@ -576,10 +246,10 @@
       </div>
     </section>
 
-    <section class="arch-band" id="architecture">
+    <section class="white-band" id="architecture">
       <div class="container">
         <div class="section-kicker mono">Technical Architecture</div>
-        <h2>Domain-trained weights. Custom GPU kernels. Continuous verification.</h2>
+        <h2>Domain-trained weights. Custom GPU kernels. Forward-deployed verification.</h2>
 
         <div class="steps">
           <div class="step">
@@ -592,12 +262,12 @@
               </svg>
             </div>
             <h3>Fine-tuning, LoRA &amp; Cyber RL</h3>
-            <p>Compact models trained through domain-specific fine-tuning, modular LoRA adapters tailored to distinct attack surfaces, and reinforcement learning over verified adversarial trajectories.</p>
+            <p>Compact models trained through domain-specific fine-tuning, modular LoRA adapters per attack surface, and reinforcement learning over verified adversarial trajectories.</p>
           </div>
 
           <div class="step">
             <div class="step-head">
-              <div class="step-tag mono">02 / Kernel Optimization</div>
+              <div class="step-tag mono">02 / Kernel Autoresearch</div>
               <svg class="step-glyph" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <rect x="6" y="6" width="13" height="13" stroke="#0E0E12" stroke-width="1.6" fill="#FAF9F6"/>
                 <rect x="23" y="6" width="13" height="13" stroke="#C29434" stroke-width="1.8" fill="#FAF9F6"/>
@@ -605,13 +275,13 @@
                 <polygon points="23,23 36,23 36,36 23,36" fill="#9E1124"/>
               </svg>
             </div>
-            <h3>Autoresearch-tuned serving</h3>
-            <p>Automated kernel-search loops optimize CUDA and Triton kernels specifically for our model architectures—materially lowering inference cost per million tokens for sustained evaluation.</p>
+            <h3>Optimized GPU serving</h3>
+            <p>Automated kernel-search loops optimize CUDA and Triton kernels specifically for our model architectures—lowering inference cost per million tokens for sustained evaluation.</p>
           </div>
 
           <div class="step">
             <div class="step-head">
-              <div class="step-tag mono">03 / Continuous Coverage</div>
+              <div class="step-tag mono">03 / Tiered Deployment</div>
               <svg class="step-glyph" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M21 6 V16 M21 16 L10 28 M21 16 L32 28 M32 28 L36 36" stroke="#0E0E12" stroke-width="1.6"/>
                 <rect x="17" y="4" width="8" height="8" fill="#0E0E12"/>
@@ -619,8 +289,8 @@
                 <polygon points="32,22 38,28 32,34 26,28" fill="#9E1124"/>
               </svg>
             </div>
-            <h3>Nightly security assurance</h3>
-            <p>Deploy within your VPC or via isolated API. Execute continuous billion-token sweeps across every release, prompt update, and agent integration—delivering reproducible findings prior to deployment.</p>
+            <h3>Continuous assurance + escalation</h3>
+            <p>Deploy inside your VPC with forward-deployed engineering support. Run billion-token nightly sweeps and escalate high-severity findings to partner frontier cyber models.</p>
           </div>
         </div>
 
@@ -629,35 +299,35 @@
             <thead>
               <tr>
                 <th>Dimension</th>
-                <th>Frontier Model Providers</th>
+                <th>General Public APIs</th>
                 <th>Commodity Inference APIs</th>
-                <th class="fb-col">Flameback Labs</th>
+                <th class="fb-col">Flameback Tiered Stack</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td class="dim">Policy Boundaries</td>
-                <td class="inc">Broad refusal filters driven by public access and reputational risk</td>
-                <td class="inc">Unmodified open weights with inconsistent refusal behavior</td>
-                <td class="fb">Unrestricted for authorized security testing by vetted teams</td>
+                <td class="dim">Authorization &amp; Policy</td>
+                <td class="inc">Broad public refusal boundaries to limit misuse across unvetted users</td>
+                <td class="inc">Unmodified open weights with inconsistent safety behavior</td>
+                <td class="fb">Unrestricted on vetted, customer-authorized targets with full audit trails</td>
               </tr>
               <tr>
                 <td class="dim">Cyber Specialization</td>
-                <td class="inc">High-capability cyber models gated behind restricted pricing</td>
-                <td class="inc">Generalist base weights without cyber RL or specialized LoRAs</td>
-                <td class="fb">Dedicated cyber fine-tuning, LoRA adapters, and RL</td>
+                <td class="inc">General-purpose assistants not tuned for continuous red teaming</td>
+                <td class="inc">Stock base models without cyber RL or attack-surface LoRAs</td>
+                <td class="fb">Dedicated cyber fine-tuning, LoRA adapters, RL, and frontier escalation</td>
               </tr>
               <tr>
                 <td class="dim">Economics</td>
-                <td class="inc">Flagship margins prohibit continuous billion-token coverage</td>
-                <td class="inc">Low per-token rate, low verified finding yield</td>
-                <td class="fb">Kernel-optimized throughput built for 1B+ tokens per night</td>
+                <td class="inc">Priced for interactive general tasks; prohibitive at 1B tokens/night</td>
+                <td class="inc">Low per-token rate, low verified vulnerability yield</td>
+                <td class="fb">Kernel-optimized swarm throughput for the 99% + targeted frontier 1%</td>
               </tr>
               <tr>
-                <td class="dim">Deployment</td>
-                <td class="inc">Multi-tenant hosted APIs with centralized policy filtering</td>
+                <td class="dim">Enterprise Delivery</td>
+                <td class="inc">Self-serve multi-tenant API without custom environment integration</td>
                 <td class="inc">Shared serverless endpoints</td>
-                <td class="fb">Customer VPC, on-premise weights, or dedicated isolated API</td>
+                <td class="fb">Customer VPC, on-premise weights, and forward-deployed engineering</td>
               </tr>
             </tbody>
           </table>
@@ -671,15 +341,22 @@
       <div class="footer-cta">
         <div>
           <h2>Continuous adversarial testing at billion-token scale.</h2>
-          <p>We partner with security and AI engineering teams deploying production agents and frontier systems. Contact our team to discuss design-partner access.</p>
+          <p>We partner with enterprise security teams and frontier AI laboratories deploying autonomous systems in production. Reach out to discuss design-partner access or model partnerships.</p>
         </div>
         <div class="footer-right">
           <div class="footer-logo">
-            <img src="assets/lockup-dark.png" alt="Flameback Labs" />
+            <img src="/assets/lockup-dark.png" alt="Flameback Labs" />
           </div>
-          <a href="mailto:founders@flamebacklabs.com?subject=Flameback%20Labs%20%E2%80%94%20Design%20Partner%20Inquiry" class="btn-chamfer btn-crimson">Contact Team</a>
+          <a href="mailto:founders@flamebacklabs.com?subject=Flameback%20Labs%20%E2%80%94%20Inquiry" class="btn-chamfer btn-crimson">Contact Team</a>
           <a href="mailto:founders@flamebacklabs.com" class="footer-email mono">founders@flamebacklabs.com</a>
         </div>
+      </div>
+      <div class="footer-nav mono">
+        <a href="/">Home</a>
+        <a href="/research/">Research</a>
+        <a href="/deployments/">Deployments</a>
+        <a href="/governance/">Governance</a>
+        <a href="/company/">Company</a>
       </div>
       <div class="footer-bottom mono">
         <span>© 2026 Flameback Labs, Inc.</span>
