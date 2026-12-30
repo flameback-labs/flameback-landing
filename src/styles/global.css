@@ -333,22 +333,26 @@ body {
 .callout-next { margin-top: 24px; font-size: 21px; line-height: 1.4; font-weight: 600; color: var(--ink); }
 .quote-grid > .three-col { grid-column: 1 / -1; margin-top: 0; }
 
-/* Color bands: each one marks a new part of the homepage */
-.band-ink { background: var(--obsidian); color: var(--on-dark); }
-.band-gold { background: var(--gold-light); }
-.band-crimson { background: var(--crimson); color: #fff; }
-.band-ink .kicker, .band-crimson .kicker { color: var(--gold-light); }
-.band-ink :focus-visible, .band-crimson :focus-visible { outline-color: var(--gold-light); }
-.band-ink .panel, .band-ink .frame, .band-crimson .panel { color: var(--ink); border-color: transparent; }
-.band-ink .panel :focus-visible, .band-crimson .panel :focus-visible { outline-color: var(--crimson); }
-.band-ink .quote-wrap { border-left-color: var(--gold-light); }
-.band-ink .quote-wrap blockquote strong { color: var(--gold-light); }
-.band-ink .quote-wrap figcaption { color: var(--on-dark-muted); border-top-color: #35353C; }
-.band-ink .quote-wrap figcaption strong { color: var(--on-dark); }
-.band-gold .frontier { border: none; border-top: 4px solid var(--ink); }
-.band-crimson .callout-next { color: #fff; }
-.band-ink.section .contact-grid > div > p:not(.kicker) { color: var(--on-dark-muted); }
-.band-ink .cta-email { color: var(--on-dark-muted); }
-.band-ink .cta-email a { color: var(--gold-light); }
-.band-ink .btn-crimson { background: var(--gold-light); color: var(--ink); }
-.band-ink .btn-crimson:hover { background: #fff; }
+/* Homepage bands: black carries the contrast, red and gold stay accents */
+.band-white { background: var(--white); }
+.band-cool { background: #ECEDF1; }
+.band-cool .steps, .band-cool .proof > * { background: var(--white); border-color: #D8DAE0; }
+.band-cool .steps li { border-color: #D8DAE0; }
+.band-white .frontier { border: none; padding: 0; }
+.band-ink { --dark-line: #2E2E35; background: var(--obsidian); color: var(--on-dark); }
+.band-ink .kicker, .band-ink .quote-wrap blockquote strong, .band-ink .cta-email a { color: var(--gold-light); }
+.band-ink :focus-visible { outline-color: var(--gold-light); }
+.band-ink .panel, .band-ink .frame { background: #17171B; border-color: var(--dark-line); }
+.band-ink .panel.ink::before { background: var(--on-dark-muted); }
+.band-ink .panel p:not(.tag):not(.stat), .band-ink .frame > p, .band-ink .swarm li,
+.band-ink .quote-wrap figcaption, .band-ink .cta-email, .band-ink .contact-grid > div > p:not(.kicker) { color: #B4B4BD; }
+.band-ink .panel a { color: var(--on-dark); }
+.band-ink.section .three-col .panel p.stat { color: var(--gold-light); }
+.band-ink .quote-wrap figcaption { border-top-color: var(--dark-line); }
+.band-ink .quote-wrap figcaption strong, .band-ink .callout-next { color: var(--on-dark); }
+.band-ink .swarm li.hit { color: #FF6B78; }
+.band-ink .swarm path { stroke: #5A5A64; }
+.band-ink .swarm path.hit { stroke: #E0394C; }
+.band-ink .swarm path.line { stroke: var(--on-dark-muted); }
+.band-ink .swarm-target { background: var(--obsidian); }
+.band-ink .callout { background: none; padding: 4px 0 4px 20px; }
