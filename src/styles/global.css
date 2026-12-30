@@ -11,10 +11,12 @@
   --gold: #C29434;
   --gold-text: #86601A;
   --gold-light: #E6C46A;
-  --obsidian: #1F1A17;
-  --glow: #413023;
-  --dark-line: #45403A;
-  --on-dark-soft: #C6C1B8;
+  --obsidian: #211817;
+  --glow: #4A211D;
+  --glow-gold: #4D381B;
+  --sheen: radial-gradient(ellipse at 12% 20%, var(--glow), transparent 58%), radial-gradient(ellipse at 92% 100%, var(--glow-gold), transparent 52%), linear-gradient(var(--obsidian), var(--obsidian));
+  --dark-line: #4B3A36;
+  --on-dark-soft: #D0C4BF;
   --on-dark: #F8F8FA;
   --on-dark-muted: #A1A1AA;
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -56,7 +58,7 @@ main:focus { outline: none; }
   max-width: 1140px; margin: 0 auto; padding: 14px 40px;
   display: flex; align-items: center; justify-content: space-between; gap: 24px;
 }
-.nav-logo img { height: 36px; width: auto; }
+.nav-logo img { height: 34px; width: auto; }
 .nav-links { display: flex; align-items: center; gap: 30px; font-size: 14px; font-weight: 500; }
 .nav-links a { text-decoration: none; }
 .nav-links a:not(.btn-chamfer) { color: var(--muted); padding: 6px 0; border-bottom: 2px solid transparent; }
@@ -128,7 +130,7 @@ body {
   content: ""; position: absolute; top: 0; right: 0; width: 26px; height: 26px;
   background: var(--gold-grad); clip-path: polygon(0 0, 100% 100%, 100% 0);
 }
-.specimen img { width: 100%; max-width: 270px; height: auto; margin: 14px auto 30px; }
+.specimen svg { width: 100%; max-width: 230px; height: auto; margin: 14px auto 30px; }
 .specimen p {
   border-top: 1px solid var(--line); padding-top: 14px; text-align: center;
   font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
@@ -280,7 +282,7 @@ body {
   border-top: 1px solid var(--dark-line); padding-top: 28px; font-size: 14px; color: var(--on-dark-soft);
 }
 .footer-bottom:first-child { border-top: none; padding-top: 0; }
-.footer-bottom img { height: 38px; width: auto; }
+.footer-bottom img { height: 34px; width: auto; }
 .footer-nav { display: flex; flex-wrap: wrap; gap: 8px 26px; }
 .footer-nav a { text-decoration: none; padding: 6px 0; }
 .footer-nav a:hover { color: var(--on-dark); text-decoration: underline; }
@@ -338,7 +340,7 @@ body {
 
 /* Homepage surfaces: warm dark with a soft glow, thin rules instead of boxes */
 .band-white { background: var(--white); }
-.band-dark, .split .quote-wrap { background: radial-gradient(ellipse at 22% 40%, var(--glow), transparent 64%) var(--obsidian); color: var(--on-dark); }
+.band-dark, .split .quote-wrap { background: var(--sheen); color: var(--on-dark); }
 .band-dark .kicker, .split .kicker { color: var(--gold-light); }
 .band-dark :focus-visible, .split .quote-wrap :focus-visible { outline-color: var(--gold-light); }
 
@@ -382,13 +384,13 @@ body {
 .trunk { position: relative; }
 .trunk svg { width: 100%; height: auto; overflow: visible; }
 .trunk figcaption { position: absolute; left: 2%; bottom: -48px; font-size: 15px; font-weight: 500; color: var(--muted); }
-.plate polygon { fill: #E9E4D9; }
-.plate text { font: 600 27px "Inter", sans-serif; letter-spacing: -0.01em; fill: #6A655B; }
+.plate polygon { fill: #E5DFD2; }
+.plate text { font: 600 27px "Inter", sans-serif; letter-spacing: -0.01em; fill: #625D53; }
 .plate path { fill: #B3AC9D; }
 .plate.hit polygon { fill: var(--crimson); }
 .plate.hit text { fill: #fff; }
-.trunk .peck { animation: peck 5s ease-in-out 1s infinite; }
-@keyframes peck { 0%, 78%, 84%, 90%, 100% { transform: none; } 81%, 87%, 93% { transform: translateX(-13px); } }
+.trunk .peck { transform-origin: 530px 702px; animation: peck 5s ease-in-out 1s infinite; }
+@keyframes peck { 0%, 78%, 84%, 90%, 100% { transform: none; } 81%, 87%, 93% { transform: rotate(-2.4deg); } }
 
 .promise-band { background: var(--white); border-top: 2px solid var(--ink); }
 .container.promises { background: none; border: none; margin: 0 auto; }
@@ -404,8 +406,8 @@ body {
 .band-dark { background:
   linear-gradient(225deg, var(--white) 50px, transparent 50.5px),
   linear-gradient(45deg, var(--paper) 50px, transparent 50.5px),
-  radial-gradient(ellipse at 22% 40%, var(--glow), transparent 64%), var(--obsidian); padding: 104px 0; }
-.closing { position: relative; overflow: hidden; background: var(--obsidian); }
+  var(--sheen); padding: 104px 0; }
+.closing { position: relative; overflow: hidden; background: var(--sheen); }
 .closing h2 { max-width: 13ch; }
 .closing .contact-grid > div > p:not(.kicker, .cta-email) { max-width: 44ch; }
 .closing .container { position: relative; }

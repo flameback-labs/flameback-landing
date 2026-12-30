@@ -1,5 +1,5 @@
 ---
-// The emblem as live shapes. `focus` colors one part and mutes the rest.
+// The simple profile emblem: the small-size mark, as live shapes. `focus` colors one part and mutes the rest.
 interface Props {
   focus?: "head" | "wing" | "beak" | "body";
 }
@@ -23,4 +23,4 @@ const color = (p) => (!focus || p.part === focus ? (focus === "beak" || focus ==
   </linearGradient>
 </defs>
 <g>{parts.slice(0, 3).map((p) => <polygon points={p.points} fill={color(p)} />)}</g>
-<g class="peck">{parts.slice(3).map((p) => <polygon points={p.points} fill={color(p)} />)}</g>
+<g>{parts.slice(3).map((p) => <polygon points={p.points} fill={color(p)} />)}</g>

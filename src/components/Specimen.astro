@@ -1,4 +1,6 @@
 ---
+import PerchedBird from "./PerchedBird.astro";
+
 interface Props {
   caption: string;
 }
@@ -7,6 +9,6 @@ const { caption } = Astro.props;
 ---
 
 <div class="specimen">
-  <img src="/assets/icon-light.png" alt="Flameback emblem: a geometric woodpecker with a crimson crest and gold wings" width="759" height="575" />
+  <svg viewBox="10 10 232 252" role="img" aria-label="Flameback emblem: a perched geometric woodpecker with a crimson crest and gold wings"><PerchedBird /></svg>
   <p>{caption}</p>
 </div>

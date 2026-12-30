@@ -1,0 +1,22 @@
+---
+// The full perched bird: the large-size mark. Small sizes use Bird.astro. Drawn in a 260 x 260 space, facing left.
+---
+
+<defs>
+  <linearGradient id="perched-gold" gradientUnits="userSpaceOnUse" x1="100" y1="90" x2="215" y2="215">
+    <stop offset="0" stop-color="#C9A349" /><stop offset="0.25" stop-color="#E3C267" /><stop offset="0.55" stop-color="#C29434" /><stop offset="1" stop-color="#86601A" />
+  </linearGradient>
+  <linearGradient id="perched-tail" gradientUnits="userSpaceOnUse" x1="180" y1="195" x2="235" y2="257">
+    <stop offset="0" stop-color="#86601A" /><stop offset="1" stop-color="#B88E36" />
+  </linearGradient>
+</defs>
+<g>
+  <polygon fill="#0E0E12" points="155,184 176,194 210,248 190,241" />
+  <polygon fill="url(#perched-tail)" points="176,194 199,204 235,257 210,248" />
+  <polygon fill="#0E0E12" points="110,136 162,158 179,183 136,164" />
+  <polygon fill="url(#perched-gold)" points="136,60 133,91 157,111 217,201 179,183 162,158 110,136 98,104 115,95 123,84 131,66" />
+  <polygon fill="#0E0E12" points="83,58 97,50 136,60 131,66 123,84 115,95 98,104 98,140 155,204 126,193 108,203 116,210 117,220 101,207 71,207 80,200 101,200 112,187 82,167 69,133 115,74" />
+  <polygon fill="#0E0E12" points="66,65 99,79 69,113 81,83" />
+  <polygon fill="#0E0E12" points="16,55 65,47 83,58 66,64" />
+  <polygon fill="#9E1124" points="66,47 88,29 163,17 142,50 95,40 76,50 72,51" />
+</g>
