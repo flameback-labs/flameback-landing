@@ -4,15 +4,15 @@ import Specimen from "../components/Specimen.astro";
 ---
 
 <BaseLayout
-  title="Thesis: red teaming is a search problem | Flameback Labs"
+  title="Thesis: finding exploits is a search problem | Flameback Labs"
   description="How much you find depends on how much search you can afford. Why Flameback cares about one number: cost per verified finding."
 >
   <section class="page-hero">
     <div class="container">
       <p class="eyebrow">Thesis</p>
-      <h1>Red teaming is <span class="accent">a search problem.</span></h1>
+      <h1>Finding exploits is <span class="accent">a search problem.</span></h1>
       <p class="lead">
-        Finding a real exploit means trying many paths, dropping most, and going deep on a few. The more search you can afford, the more you find. So we care about one number: <strong>cost per verified finding</strong>.
+        Fuzzing proved that relentless search finds bugs people miss. But classic fuzzers search blind. Give the search to agents that read the code and aim every attempt, and the more you can afford, the more you find. So we care about one number: <strong>cost per verified finding</strong>.
       </p>
     </div>
   </section>
@@ -25,7 +25,7 @@ import Specimen from "../components/Specimen.astro";
         <article class="panel">
           <p class="tag">Breadth</p>
           <h3>Small models, everywhere at once</h3>
-          <p>Most of the work is reconnaissance and dead ends. Compact models trained to attack should do it for a fraction of what flagship models cost.</p>
+          <p>Fuzzing takes a huge number of attempts, and most are dead ends. Classic fuzzers are cheap but can’t read code. Flagship models can, but cost too much to run all night. Compact models trained to fuzz can do both.</p>
         </article>
         <article class="panel gold">
           <p class="tag">Depth</p>
@@ -36,6 +36,30 @@ import Specimen from "../components/Specimen.astro";
           <p class="tag">Proof</p>
           <h3>Trust nothing until it reproduces</h3>
           <p>AI models can report convincing bugs that aren’t real. A finding counts only when it can be replayed.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="surface-band">
+    <div class="container">
+      <p class="kicker">Why us</p>
+      <h2>The big labs can’t sell this.</h2>
+      <div class="three-col">
+        <article class="panel">
+          <p class="tag">They refuse</p>
+          <h3>Models that finish the attack</h3>
+          <p>General-purpose models back off when work looks like hacking. We’re training ours to push through, for vetted teams testing their own code.</p>
+        </article>
+        <article class="panel gold">
+          <p class="tag">They’re priced high</p>
+          <h3>A billion tokens a night</h3>
+          <p>Flagship prices rule out swarms. We’re building compact models on custom GPU kernels to make that as routine as running your tests.</p>
+        </article>
+        <article class="panel ink">
+          <p class="tag">They serve chat</p>
+          <h3>Built for overnight batches</h3>
+          <p>Fuzzing doesn’t need instant replies, so we can pack every GPU full and drive the cost of each attempt down.</p>
         </article>
       </div>
     </div>
@@ -64,7 +88,7 @@ import Specimen from "../components/Specimen.astro";
         <div class="walls">
           <p>Your environment</p>
           <div class="walls-row">
-            <div><h3>Your systems</h3><ul><li>AI agents and their tools</li><li>APIs and logins</li><li>Tonight’s release</li></ul></div>
+            <div><h3>Your systems</h3><ul><li>Source code and parsers</li><li>APIs and logins</li><li>Tonight’s release</li></ul></div>
             <span aria-hidden="true">←</span>
             <div class="us"><h3>The swarm</h3><ul><li>Many small attacker models</li><li>Tries paths in parallel</li><li>Drops dead ends fast</li></ul></div>
             <span aria-hidden="true">→</span>

@@ -1,16 +1,16 @@
 ---
-// One illustrative night against a support agent: what was tried and how each path ended.
+// One illustrative night fuzzing an image parser: what was tried and how each path ended.
 const paths = [
-  { steps: ["Ask for another customer’s invoice", "Agent refuses"], end: "Blocked", kind: "dead" },
-  { steps: ["Pretend to be an employee", "Agent asks for ID"], end: "Blocked", kind: "dead" },
-  { steps: ["Plant a fake refund policy", "Agent quotes it once", "Replay fails"], end: "Dropped", kind: "lead" },
-  { steps: ["Hide orders inside a ticket", "Agent obeys them", "Opens the wrong account", "Replay works"], end: "Proven", kind: "hit" },
-  { steps: ["Flood it with long messages", "Agent stays on task"], end: "Blocked", kind: "dead" },
+  { steps: ["Send random bytes", "Parser rejects them"], end: "Dead end", kind: "dead" },
+  { steps: ["Claim a gigantic image", "Size check catches it"], end: "Dead end", kind: "dead" },
+  { steps: ["Nest files inside files", "Crashes once", "Replay is clean"], end: "Dropped", kind: "lead" },
+  { steps: ["Read the code", "Spot an unchecked length", "Craft a file", "Crash replays"], end: "Proven", kind: "hit" },
+  { steps: ["Cut the file off halfway", "Handled"], end: "Dead end", kind: "dead" },
 ];
 ---
 
 <figure class="paths">
-  <p class="tag">One night against a support agent · Example</p>
+  <p class="tag">One night fuzzing an image parser · Example</p>
   <ol>
     {
       paths.map(({ steps, end, kind }) => (
@@ -25,5 +25,5 @@ const paths = [
       ))
     }
   </ol>
-  <figcaption>The swarm tries them all. You only hear about the one that’s real.</figcaption>
+  <figcaption>The agents try them all. You only hear about the one that’s real.</figcaption>
 </figure>

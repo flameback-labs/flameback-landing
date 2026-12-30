@@ -1,11 +1,11 @@
 ---
-const attacks = ["Prompt injection", "Tool abuse", "Stolen sessions", "Data leaks", "Poisoned files", "Broken permissions", "Chained bugs"];
-const holds = ["Customer data", "Tools", "Credentials"];
+const attacks = ["Malformed input", "Memory bugs", "Race conditions", "Login bypass", "Injection", "Number overflows", "Logic flaws"];
+const holds = ["Parsers", "APIs", "Services"];
 const ys = attacks.map((_, i) => ((i + 0.5) / attacks.length) * 100);
 const through = new Set([1, 4]);
 ---
 
-<div class="swarm" role="img" aria-label="Seven kinds of attack converge on one AI agent that holds customer data, tools and credentials. Two of them get through.">
+<div class="swarm" role="img" aria-label="Seven kinds of attack converge on one codebase with parsers, APIs and services. Two of them get through.">
   <ul>
     {attacks.map((name, i) => <li class={through.has(i) ? "hit" : undefined}>{name}</li>)}
   </ul>
@@ -22,7 +22,7 @@ const through = new Set([1, 4]);
     }
   </svg>
   <div class="swarm-target">
-    <strong>Your agent</strong>
+    <strong>Your code</strong>
     {holds.map((item) => <span>{item}</span>)}
   </div>
 </div>
