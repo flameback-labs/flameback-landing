@@ -332,3 +332,23 @@ body {
 .callout a { color: inherit; }
 .callout-next { margin-top: 24px; font-size: 21px; line-height: 1.4; font-weight: 600; color: var(--ink); }
 .quote-grid > .three-col { grid-column: 1 / -1; margin-top: 0; }
+
+/* Color bands: each one marks a new part of the homepage */
+.band-ink { background: var(--obsidian); color: var(--on-dark); }
+.band-gold { background: var(--gold-light); }
+.band-crimson { background: var(--crimson); color: #fff; }
+.band-ink .kicker, .band-crimson .kicker { color: var(--gold-light); }
+.band-ink :focus-visible, .band-crimson :focus-visible { outline-color: var(--gold-light); }
+.band-ink .panel, .band-ink .frame, .band-crimson .panel { color: var(--ink); border-color: transparent; }
+.band-ink .panel :focus-visible, .band-crimson .panel :focus-visible { outline-color: var(--crimson); }
+.band-ink .quote-wrap { border-left-color: var(--gold-light); }
+.band-ink .quote-wrap blockquote strong { color: var(--gold-light); }
+.band-ink .quote-wrap figcaption { color: var(--on-dark-muted); border-top-color: #35353C; }
+.band-ink .quote-wrap figcaption strong { color: var(--on-dark); }
+.band-gold .frontier { border: none; border-top: 4px solid var(--ink); }
+.band-crimson .callout-next { color: #fff; }
+.band-ink.section .contact-grid > div > p:not(.kicker) { color: var(--on-dark-muted); }
+.band-ink .cta-email { color: var(--on-dark-muted); }
+.band-ink .cta-email a { color: var(--gold-light); }
+.band-ink .btn-crimson { background: var(--gold-light); color: var(--ink); }
+.band-ink .btn-crimson:hover { background: #fff; }
