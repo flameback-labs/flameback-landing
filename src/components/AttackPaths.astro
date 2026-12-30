@@ -1,5 +1,5 @@
 ---
-// One illustrative night fuzzing a customer API: what was tried and how each path ended.
+// One illustrative night for a security agent running on Flameback models: what it tried and how each path ended.
 const paths = [
   { steps: ["Change the invoice number", "Blocked"], end: "Dead end", kind: "dead" },
   { steps: ["Reuse an expired login", "Rejected"], end: "Dead end", kind: "dead" },
@@ -10,7 +10,7 @@ const paths = [
 ---
 
 <figure class="paths">
-  <p class="tag">One night fuzzing a customer API · Example</p>
+  <p class="tag">One night for an agent on our models · Example</p>
   <ol>
     {
       paths.map(({ steps, end, kind }) => (
@@ -25,5 +25,5 @@ const paths = [
       ))
     }
   </ol>
-  <figcaption>The agents try them all. You only hear about the one that’s real.</figcaption>
+  <figcaption>Finding the real one means paying for all the dead ends. So each try has to be cheap.</figcaption>
 </figure>

@@ -5,14 +5,14 @@ import Specimen from "../components/Specimen.astro";
 
 <BaseLayout
   title="Thesis: finding exploits is a search problem | Flameback Labs"
-  description="How much you find depends on how much search you can afford. Why Flameback cares about one number: cost per verified finding."
+  description="How much you find depends on how much model inference you can afford. Why Flameback serves models built for one number: cost per verified finding."
 >
   <section class="page-hero">
     <div class="container">
       <p class="eyebrow">Thesis</p>
       <h1>Finding exploits is <span class="accent">a search problem.</span></h1>
       <p class="lead">
-        Fuzzing proved that relentless search finds bugs people miss. But classic fuzzers search blind. Give the search to agents that read the code and aim every attempt, and the more you can afford, the more you find. So we care about one number: <strong>cost per verified finding</strong>.
+        Security agents can now read code and aim every attempt. The more they can afford to try, the more they find, and what they pay for is model inference. So we build and serve models around one number: <strong>cost per verified finding</strong>.
       </p>
     </div>
   </section>
@@ -20,22 +20,22 @@ import Specimen from "../components/Specimen.astro";
   <section class="section">
     <div class="container">
       <p class="kicker">Three bets</p>
-      <h2>Make search nearly free and the advantage flips.</h2>
+      <h2>Make inference nearly free and the advantage flips.</h2>
       <div class="three-col">
         <article class="panel">
           <p class="tag">Breadth</p>
           <h3>Small models, everywhere at once</h3>
-          <p>Fuzzing takes a huge number of attempts, and most are dead ends. Classic fuzzers are cheap but can’t read code. Flagship models can, but cost too much to check everything, every night. Compact models trained to fuzz can do both.</p>
+          <p>Finding bugs takes a huge number of attempts, and most are dead ends. Flagship models cost too much to check everything, every night. Compact models trained for security work don’t have to.</p>
         </article>
         <article class="panel gold">
           <p class="tag">Depth</p>
-          <h3>Frontier models for the hard part</h3>
-          <p>When a path needs stronger reasoning, the swarm hands it up to a frontier model, if you want it to.</p>
+          <h3>Stronger models for the hard part</h3>
+          <p>When a path needs deeper reasoning, it moves up to a bigger model, including a frontier one if you want it to.</p>
         </article>
         <article class="panel ink">
           <p class="tag">Proof</p>
           <h3>Trust nothing until it reproduces</h3>
-          <p>AI models can report convincing bugs that aren’t real. A finding counts only when it can be replayed.</p>
+          <p>AI models can report convincing bugs that aren’t real. So we score our models only on findings that can be replayed.</p>
         </article>
       </div>
     </div>
@@ -49,7 +49,7 @@ import Specimen from "../components/Specimen.astro";
         <article class="panel">
           <p class="tag">They refuse or restrict</p>
           <h3>Models that finish the attack</h3>
-          <p>Everyday models back off when work looks like hacking, and the strongest cyber models are restricted. We’re building ours to finish the attack, for vetted teams testing their own code.</p>
+          <p>Everyday models back off when work looks like hacking, and the strongest cyber models are restricted. We’re building ours to finish the attack, for vetted teams with permission to test.</p>
         </article>
         <article class="panel gold">
           <p class="tag">They’re priced high</p>
@@ -59,7 +59,7 @@ import Specimen from "../components/Specimen.astro";
         <article class="panel ink">
           <p class="tag">They serve chat</p>
           <h3>Built for nightly batches</h3>
-          <p>Fuzzing doesn’t need instant replies, so we can pack every GPU full and drive the cost of each attempt down.</p>
+          <p>Overnight security work doesn’t need instant replies, so we can pack every GPU full and drive the cost of each attempt down.</p>
         </article>
       </div>
     </div>
@@ -68,35 +68,35 @@ import Specimen from "../components/Specimen.astro";
   <section class="white-band">
     <div class="container">
       <p class="kicker">The stack</p>
-      <h2>Attackers that get better every time they win.</h2>
+      <h2>Models that get better every time they win.</h2>
       <ol class="loop">
         <li><h3>Train</h3><p>Compact models that learn to attack</p></li>
         <li><h3>Speed up</h3><p>Custom GPU kernels that cut the cost of every attempt</p></li>
-        <li><h3>Swarm</h3><p>Check everything, every night</p></li>
-        <li><h3>Prove</h3><p>Only findings that reproduce survive</p></li>
+        <li><h3>Serve</h3><p>Enough calls to check everything, every night</p></li>
+        <li><h3>Score</h3><p>Only findings that reproduce count</p></li>
       </ol>
-      <p class="loop-back">What works in our own test environments trains the next swarm</p>
+      <p class="loop-back">What works in our own test environments trains the next model</p>
     </div>
   </section>
 
   <section class="section" id="walls">
     <div class="container">
       <p class="kicker">Deployment</p>
-      <h2>Built to run inside your walls.</h2>
-      <p class="intro">We’re designing the swarm to live where your systems live, so your code and data can stay there.</p>
+      <h2>Our cloud, or inside your walls.</h2>
+      <p class="intro">Call our models through an API, or run them where your systems live, so your code and data can stay there. We’re designing for both.</p>
       <div class="walls-wrap">
         <div class="walls">
           <p>Your environment</p>
           <div class="walls-row">
             <div><h3>Your systems</h3><ul><li>Source code and services</li><li>APIs and logins</li><li>Tonight’s release</li></ul></div>
             <span aria-hidden="true">←</span>
-            <div class="us"><h3>The swarm</h3><ul><li>Many small attacker models</li><li>Tries paths in parallel</li><li>Drops dead ends fast</li></ul></div>
-            <span aria-hidden="true">→</span>
-            <div><h3>The verifier</h3><ul><li>Replays every hit</li><li>Throws out false alarms</li><li>Writes the steps and the fix</li></ul></div>
+            <div><h3>Your agents</h3><ul><li>Pick what to test</li><li>Try paths in parallel</li><li>Replay every hit</li></ul></div>
+            <span aria-hidden="true">⇄</span>
+            <div class="us"><h3>Flameback models</h3><ul><li>Many small, fast models</li><li>Trained for security work</li><li>Batched to fill every GPU</li></ul></div>
           </div>
         </div>
         <div class="outside">
-          <p><strong>Outside, only if you opt in:</strong> a frontier model takes the few paths the swarm can’t crack alone.</p>
+          <p><strong>Outside, only if you opt in:</strong> a frontier model takes the few paths ours can’t crack alone.</p>
         </div>
       </div>
     </div>
@@ -107,9 +107,9 @@ import Specimen from "../components/Specimen.astro";
       <p class="kicker">Where this goes</p>
       <h2>We’re building the whole stack.</h2>
       <ol class="steps three">
-        <li><div class="step-head"><span>Now</span></div><h3>The harness and verifier</h3><p>Running on open-weight models</p></li>
-        <li><div class="step-head"><span>Next</span></div><h3>Specialized attackers</h3><p>Trained where stock models fall short</p></li>
-        <li><div class="step-head"><span>Later</span></div><h3>Custom kernels and serving</h3><p>Pushing the cost of search toward zero</p></li>
+        <li><div class="step-head"><span>Now</span></div><h3>Open-weight models, served cheaply</h3><p>Tuned for agents that run all night</p></li>
+        <li><div class="step-head"><span>Next</span></div><h3>Our own cyber models</h3><p>Trained where stock models fall short</p></li>
+        <li><div class="step-head"><span>Later</span></div><h3>Custom GPU kernels</h3><p>Pushing the cost of each attempt toward zero</p></li>
       </ol>
     </div>
   </section>

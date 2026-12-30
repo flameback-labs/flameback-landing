@@ -2,33 +2,33 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 const rules = [
-  ["Known customers only.", "We verify every organization we work with. No anonymous access."],
-  ["Written authorization first.", "Nothing is tested until its owner has approved the systems, methods and time window."],
-  ["A way to stop.", "Every engagement has named contacts on both sides and an agreed way to halt testing immediately."],
-  ["Your data stays yours.", "We never train shared models on your code, data or findings without your explicit written consent."],
-  ["No surprise third parties.", "We tell you where testing runs and which model providers are involved before we start."],
+  ["Known customers only.", "We verify every organization before it can use our models. No anonymous access."],
+  ["Authorized targets only.", "Customers agree in writing to test only systems they own or have permission to test."],
+  ["A way to stop.", "Every customer has a named contact, and we can cut off access immediately if something looks wrong."],
+  ["Your data stays yours.", "We never train shared models on your prompts, code or findings without your explicit written consent."],
+  ["No surprise third parties.", "We tell you where your models run and which other providers are involved before you start."],
   ["Responsible disclosure.", "If we find a flaw in someone else’s software, we follow coordinated disclosure."],
 ];
 ---
 
 <BaseLayout
-  title="Governance: only where invited | Flameback Labs"
-  description="Our commitments for every engagement: known customers, written authorization, a way to stop, and your data stays yours."
+  title="Governance: vetted teams only | Flameback Labs"
+  description="Our commitments for everyone who uses our models: known customers, authorized targets, a way to stop, and your data stays yours."
 >
   <section class="page-hero">
     <div class="container">
       <p class="eyebrow">Governance</p>
-      <h1>Built to attack. <span class="accent">Only where invited.</span></h1>
+      <h1>Built to attack. <span class="accent">Only for vetted teams.</span></h1>
       <p class="lead">
-        Models that can find real exploits need firm rules about who uses them and on what. These are our commitments for every engagement.
+        Models that can find real exploits need firm rules about who uses them and on what. These are our commitments for every customer.
       </p>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
-      <p class="kicker">Rules of engagement</p>
-      <h2>Six rules for every engagement.</h2>
+      <p class="kicker">Rules of access</p>
+      <h2>Six rules for every customer.</h2>
       <div class="three-col">
         {
           rules.map(([title, text], i) => (

@@ -2,23 +2,24 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import AttackPaths from "../components/AttackPaths.astro";
 import PartnerCta from "../components/PartnerCta.astro";
+import Fit from "../components/Fit.astro";
 import Bird from "../components/Bird.astro";
 import Swarm from "../components/Swarm.astro";
 import Trunk from "../components/Trunk.astro";
 ---
 
 <BaseLayout
-  title="Flameback Labs: agentic fuzzing for your software"
-  description="Flameback is building AI agents that fuzz your software every night and report only the bugs they can prove."
+  title="Flameback Labs: model inference for cyber defense"
+  description="Flameback is building an inference service for security agents: specialized models that finish the job, cheap enough to check everything, every night."
   showFooterCta={false}
 >
   <section class="hero hero-bird">
     <div class="container hero-grid">
       <div>
-        <p class="eyebrow">Agentic fuzzing</p>
-        <h1>Break your own systems <span class="accent">before anyone else does.</span></h1>
+        <p class="eyebrow">Model inference for cyber defense</p>
+        <h1>Cyber models cheap enough <span class="accent">to check everything.</span></h1>
         <p class="lead">
-          Flameback is building a swarm of AI agents that fuzz your software every night, and bring back only the bugs they can prove.
+          Flameback is building the inference service for security agents: specialized models that finish the job, priced to run on everything you own, every night.
         </p>
         <PartnerCta>
           <a href="/thesis/" class="btn-outline">Read the thesis</a>
@@ -30,9 +31,9 @@ import Trunk from "../components/Trunk.astro";
 
   <div class="promise-band">
     <div class="container promises">
-      <div><strong>Every <em>night</em></strong><span>We check everything, the same way the bad guys do</span></div>
-      <div><strong>Every <em>release</em></strong><span>Attacked before it ships</span></div>
-      <div><strong>Only <em>proof</em></strong><span>If it doesn’t reproduce, you don’t see it</span></div>
+      <div><strong>Every <em>night</em></strong><span>Check everything, the same way the bad guys do</span></div>
+      <div><strong>Every <em>attempt</em></strong><span>Models that finish the job instead of refusing it</span></div>
+      <div><strong>Your <em>agents</em></strong><span>Keep the tools you have. Swap in our models.</span></div>
     </div>
   </div>
 
@@ -66,7 +67,7 @@ import Trunk from "../components/Trunk.astro";
         </article>
         <article class="panel gold">
           <h3>Flameback evens it up.</h3>
-          <p>Cheap models that test everything, on your side.</p>
+          <p>Cheap, specialized models on the defenders’ side.</p>
         </article>
       </div>
     </div>
@@ -79,7 +80,7 @@ import Trunk from "../components/Trunk.astro";
           <p class="kicker">The dream</p>
           <h2>Check everything, every night.</h2>
           <p>
-            Today a serious attack simulation is an event: scheduled, expensive, and out of date by the next deploy. That shouldn’t be how defense works. The bad guys check everything, every night. You should get there first.
+            The bad guys check everything, every night. Defenders have the agents to do the same, but not the models: the strongest are restricted, and running them on everything costs too much. We’re building the models that fix that.
           </p>
         </div>
         <div>
@@ -105,45 +106,32 @@ import Trunk from "../components/Trunk.astro";
   <section class="section band-white">
     <div class="container">
       <p class="kicker">How it works</p>
-      <h2>Search wide. Prove everything.</h2>
+      <h2>Your agents. Our models.</h2>
       <ol class="steps">
         <li>
           <div class="step-head"><span>01</span><svg viewBox="20 20 720 535" aria-hidden="true"><Bird focus="head" /></svg></div>
-          <h3>Scope</h3>
-          <p>You pick the target and set the limits.</p>
+          <h3>Connect</h3>
+          <p>Your agents call our models through an API, or inside your own walls.</p>
         </li>
         <li>
           <div class="step-head"><span>02</span><svg viewBox="20 20 720 535" aria-hidden="true"><Bird focus="wing" /></svg></div>
           <h3>Search</h3>
-          <p>Agents read the code, craft inputs and go deep wherever something looks off.</p>
+          <p>Small, fast models take on the huge number of cheap tries.</p>
         </li>
         <li>
           <div class="step-head"><span>03</span><svg viewBox="20 20 720 535" aria-hidden="true"><Bird focus="beak" /></svg></div>
-          <h3>Verify</h3>
-          <p>Every finding is replayed. No proof, no report.</p>
+          <h3>Go deep</h3>
+          <p>The few promising leads move up to a stronger model.</p>
         </li>
         <li>
           <div class="step-head"><span>04</span><svg viewBox="20 20 720 535" aria-hidden="true"><Bird focus="body" /></svg></div>
-          <h3>Fix</h3>
-          <p>You get the steps and a suggested fix. We keep retesting, so it can’t sneak back.</p>
+          <h3>Get sharper</h3>
+          <p>What works in our own test environments trains the next model.</p>
         </li>
       </ol>
       <div class="proof">
         <AttackPaths />
-        <aside class="finding" aria-label="Illustrative example of a finding">
-          <p class="tag">Illustrative finding · Example</p>
-          <h3>One customer can download another’s invoices</h3>
-          <dl>
-            <dt>Status</dt>
-            <dd>Reproduced on replay</dd>
-            <dt>Steps</dt>
-            <dd>The invoice page checks who owns the invoice. The PDF export doesn’t. Log in as any customer, change the account number, and download.</dd>
-            <dt>Impact</dt>
-            <dd>Any customer can read every other customer’s billing details.</dd>
-            <dt>Suggested fix</dt>
-            <dd>Run the same owner check on the export, and add a test for it.</dd>
-          </dl>
-        </aside>
+        <Fit />
       </div>
     </div>
   </section>
@@ -170,7 +158,7 @@ import Trunk from "../components/Trunk.astro";
         </article>
       </div>
       <p class="callout">Kimi K3.1 Pro is free to download. In UK government tests it hacked about as well as Claude Mythos 5, and <strong>refused nothing</strong>. <a href="https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges">UK AI Security Institute</a></p>
-      <p class="callout-next">They check everything, every night. You need something on your side that does too.</p>
+      <p class="callout-next">They check everything, every night. Your agents need models that can keep up.</p>
     </div>
   </section>
 
@@ -196,8 +184,8 @@ import Trunk from "../components/Trunk.astro";
             </svg></div>
           <div class="vcard-body">
             <p class="tag">Thesis</p>
-            <h3>Attackers, verifier, kernels</h3>
-            <p>The full stack that makes attacking yourself practically free.</p>
+            <h3>Models, serving, kernels</h3>
+            <p>The full stack that makes finding your own bugs practically free.</p>
             <span class="vcard-go">Read the thesis →</span>
           </div>
         </a>
@@ -212,8 +200,8 @@ import Trunk from "../components/Trunk.astro";
             </svg></div>
           <div class="vcard-body">
             <p class="tag">Deployment</p>
-            <h3>Built to run inside your walls</h3>
-            <p>A swarm on your side of the line, with frontier models on call.</p>
+            <h3>Our cloud or your walls</h3>
+            <p>Call our API, or run the models where your code already lives.</p>
             <span class="vcard-go">See the design →</span>
           </div>
         </a>
@@ -232,8 +220,8 @@ import Trunk from "../components/Trunk.astro";
             </svg></div>
           <div class="vcard-body">
             <p class="tag">Governance</p>
-            <h3>Only where invited</h3>
-            <p>Real attackers, firm rules about where they’re pointed.</p>
+            <h3>Vetted teams only</h3>
+            <p>Strong models, firm rules about who gets to use them.</p>
             <span class="vcard-go">Read the rules →</span>
           </div>
         </a>
@@ -246,9 +234,9 @@ import Trunk from "../components/Trunk.astro";
     <div class="container contact-grid">
       <div>
         <p class="kicker">Design partners</p>
-        <h2>Bring us something worth breaking.</h2>
+        <h2>Bring us your hungriest agents.</h2>
         <p>
-          We’re choosing a small group of design partners to build this with. If you ship software that attackers would love to break, point us at it and we’ll go first.
+          We’re choosing a small group of design partners who build or run security agents. If model costs or refusals are holding yours back, let’s fix that together.
         </p>
       </div>
       <PartnerCta />
