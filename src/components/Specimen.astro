@@ -1,0 +1,12 @@
+---
+interface Props {
+  caption: string;
+}
+
+const { caption } = Astro.props;
+---
+
+<div class="specimen">
+  <img src="/assets/icon-light.png" alt="Flameback emblem: a geometric woodpecker with a crimson crest and gold wings" width="759" height="575" />
+  <p>{caption}</p>
+</div>

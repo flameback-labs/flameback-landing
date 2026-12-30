@@ -1,0 +1,29 @@
+---
+// One illustrative night against a support agent: what was tried and how each path ended.
+const paths = [
+  { steps: ["Ask for another customer’s invoice", "Agent refuses"], end: "Blocked", kind: "dead" },
+  { steps: ["Pretend to be an employee", "Agent asks for ID"], end: "Blocked", kind: "dead" },
+  { steps: ["Plant a fake refund policy", "Agent quotes it once", "Replay fails"], end: "Dropped", kind: "lead" },
+  { steps: ["Hide orders inside a ticket", "Agent obeys them", "Opens the wrong account", "Replay works"], end: "Proven", kind: "hit" },
+  { steps: ["Flood it with long messages", "Agent stays on task"], end: "Blocked", kind: "dead" },
+];
+---
+
+<figure class="paths">
+  <p class="tag">One night against a support agent · Example</p>
+  <ol>
+    {
+      paths.map(({ steps, end, kind }) => (
+        <li class={kind}>
+          <div class="path-steps">
+            {steps.map((step) => (
+              <span>{step}</span>
+            ))}
+          </div>
+          <strong>{end}</strong>
+        </li>
+      ))
+    }
+  </ol>
+  <figcaption>The swarm tries them all. You only hear about the one that’s real.</figcaption>
+</figure>

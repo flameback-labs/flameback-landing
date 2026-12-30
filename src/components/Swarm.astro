@@ -1,0 +1,28 @@
+---
+const attacks = ["Prompt injection", "Tool abuse", "Stolen sessions", "Data leaks", "Poisoned files", "Broken permissions", "Chained bugs"];
+const holds = ["Customer data", "Tools", "Credentials"];
+const ys = attacks.map((_, i) => ((i + 0.5) / attacks.length) * 100);
+const through = new Set([1, 4]);
+---
+
+<div class="swarm" role="img" aria-label="Seven kinds of attack converge on one AI agent that holds customer data, tools and credentials. Two of them get through.">
+  <ul>
+    {attacks.map((name, i) => <li class={through.has(i) ? "hit" : undefined}>{name}</li>)}
+  </ul>
+  <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M75 8V92" class="line" vector-effect="non-scaling-stroke" />
+    {
+      ys.map((y, i) => (
+        <path
+          d={through.has(i) ? `M0 ${y}C55 ${y} 45 50 100 50` : `M0 ${y}C40 ${y} 45 ${50 + (y - 50) * 0.55} 74 ${50 + (y - 50) * 0.42}`}
+          class={through.has(i) ? "hit" : undefined}
+          vector-effect="non-scaling-stroke"
+        />
+      ))
+    }
+  </svg>
+  <div class="swarm-target">
+    <strong>Your agent</strong>
+    {holds.map((item) => <span>{item}</span>)}
+  </div>
+</div>

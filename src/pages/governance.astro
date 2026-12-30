@@ -18,26 +18,28 @@ const rules = [
   <section class="page-hero">
     <div class="container">
       <p class="eyebrow">Governance</p>
-      <h1>Built to attack. Only where invited.</h1>
+      <h1>Built to attack. <span class="accent">Only where invited.</span></h1>
       <p class="lead">
         Models that can find real exploits need firm rules about who uses them and on what. These are our commitments for every engagement.
       </p>
     </div>
   </section>
 
-  <section class="band">
-    <ol class="container rules">
-      {
-        rules.map(([title, text], i) => (
-          <li class="rail">
-            <span class="rail-label" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-            <div class="rail-body">
-              <h2>{title}</h2>
+  <section class="section">
+    <div class="container">
+      <p class="kicker">Rules of engagement</p>
+      <h2>Six rules for every engagement.</h2>
+      <div class="three-col">
+        {
+          rules.map(([title, text], i) => (
+            <article class={["panel", ["", "gold", "ink"][i % 3]].join(" ").trim()}>
+              <p class="tag">{`Rule ${i + 1}`}</p>
+              <h3>{title}</h3>
               <p>{text}</p>
-            </div>
-          </li>
-        ))
-      }
-    </ol>
+            </article>
+          ))
+        }
+      </div>
+    </div>
   </section>
 </BaseLayout>

@@ -1,7 +1,9 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Funnel from "../components/Funnel.astro";
+import AttackPaths from "../components/AttackPaths.astro";
 import PartnerCta from "../components/PartnerCta.astro";
+import Specimen from "../components/Specimen.astro";
+import Swarm from "../components/Swarm.astro";
 ---
 
 <BaseLayout
@@ -13,7 +15,7 @@ import PartnerCta from "../components/PartnerCta.astro";
     <div class="container hero-grid">
       <div>
         <p class="eyebrow">Automated red teaming</p>
-        <h1>Break your own systems before anyone else does.</h1>
+        <h1>Break your own systems <span class="accent">before anyone else does.</span></h1>
         <p class="lead">
           Flameback is building the swarm that attacks your agents and applications every night, and brings back only what it can prove.
         </p>
@@ -21,125 +23,215 @@ import PartnerCta from "../components/PartnerCta.astro";
           <a href="/thesis/" class="btn-outline">Read the thesis</a>
         </PartnerCta>
       </div>
-      <Funnel />
+      <Specimen caption="Built to find what’s hiding" />
     </div>
   </section>
 
-  <section class="band">
-    <div class="container rail">
-      <p class="rail-label">The dream</p>
-      <div class="rail-body">
-        <h2>Every release, attacked before it ships.</h2>
-        <p>
-          Today a serious attack simulation is an event: scheduled, expensive, and out of date by the next deploy. That shouldn’t be how defense works. Every company should have attackers on its own side that never stop. You change something, the swarm goes after it, and by morning you know what broke and how to fix it.
-        </p>
+  <div class="container">
+    <div class="promises">
+      <div><strong>Every <em>night</em></strong><span>A swarm that never stops looking for a way in</span></div>
+      <div><strong>Every <em>release</em></strong><span>Attacked before it ships</span></div>
+      <div><strong>Only <em>proof</em></strong><span>If it doesn’t reproduce, you don’t see it</span></div>
+    </div>
+  </div>
+
+  <section class="surface-band">
+    <div class="container quote-grid">
+      <figure class="quote-wrap">
+        <p class="kicker">The core asymmetry</p>
+        <blockquote cite="https://finance.yahoo.com/technology/ai/articles/jensen-huang-says-ai-models-223005415.html">
+          “One model attacking us should be defended by <strong>swarms of free models</strong>. … [Y]ou can’t have asymmetry unless one side of it is <strong>practically free</strong>.”
+        </blockquote>
+        <figcaption>
+          <strong>Jensen Huang</strong>, NVIDIA CEO, on No Priors, December 2026.
+          <a href="https://finance.yahoo.com/technology/ai/articles/jensen-huang-says-ai-models-223005415.html">Reported by Yahoo Finance</a>.
+          <small>Flameback Labs is not affiliated with or endorsed by NVIDIA.</small>
+        </figcaption>
+      </figure>
+      <div class="frame">
+        <Swarm />
+        <p>Every angle, all night. Red got in. Gray got stopped.</p>
       </div>
     </div>
   </section>
 
-  <section class="band">
-    <div class="container rail">
-      <p class="rail-label">Why now</p>
-      <div class="rail-body">
-        <h2>The window is closing.</h2>
-        <h3>Attackers are faster.</h3>
-        <p>
-          In the first half of 2026, 88% of the exploitation CrowdStrike observed of vulnerabilities with a public proof of concept came within 48 hours of its release.
-          <a href="https://www.crowdstrike.com/en-us/press-releases/crowdstrike-2026-threat-hunting-report/">Source: CrowdStrike</a>.
-        </p>
-        <h3>The target keeps moving.</h3>
-        <p>
-          AI agents now hold tools, credentials and data. Every prompt, model or tool change can open a new way in.
-        </p>
-        <h3>Defense has to get cheap.</h3>
-        <p>
-          Attackers need one path. Defenders have to search all of them, so the search has to be affordable enough to run constantly.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section class="quote">
-    <figure class="container">
-      <blockquote cite="https://finance.yahoo.com/technology/ai/articles/jensen-huang-says-ai-models-223005415.html">
-        <p>“One model attacking us should be defended by swarms of free models. … [Y]ou can’t have asymmetry unless one side of it is practically free.”</p>
-      </blockquote>
-      <figcaption>
-        <strong>Jensen Huang</strong>, NVIDIA CEO, on No Priors, December 2026.
-        <a href="https://finance.yahoo.com/technology/ai/articles/jensen-huang-says-ai-models-223005415.html">Reported by Yahoo Finance</a>.
-        <small>Flameback Labs is not affiliated with or endorsed by NVIDIA.</small>
-      </figcaption>
-    </figure>
-  </section>
-
-  <section class="band">
-    <div class="container rail">
-      <p class="rail-label">How it works</p>
-      <div class="rail-body wide">
-        <h2>Search wide. Prove everything.</h2>
-        <div class="how-grid">
-          <ol class="steps">
-            <li>
-              <h3>Scope</h3>
-              <p>You authorize the systems we may test, in writing.</p>
-            </li>
-            <li>
-              <h3>Search</h3>
-              <p>Specialized models probe them overnight, trying many paths and going deep on the promising ones.</p>
-            </li>
-            <li>
-              <h3>Verify</h3>
-              <p>Every finding is replayed. If it doesn’t reproduce, you don’t see it.</p>
-            </li>
-            <li>
-              <h3>Fix</h3>
-              <p>You get the steps, the impact and a suggested fix. We retest, and it becomes a regression test.</p>
-            </li>
-          </ol>
-          <aside class="finding" aria-label="Illustrative example of a finding">
-            <p class="finding-tag">Illustrative finding · Example</p>
-            <h3>Support agent reveals another customer’s invoice</h3>
-            <dl>
-              <dt>Status</dt>
-              <dd>Reproduced on replay</dd>
-              <dt>Steps</dt>
-              <dd>A support ticket contains hidden instructions. The agent follows them, looks up a different account and pastes the invoice into its reply.</dd>
-              <dt>Impact</dt>
-              <dd>Anyone who can open a ticket can read other customers’ billing data.</dd>
-              <dt>Suggested fix</dt>
-              <dd>Limit the invoice tool to the account that opened the ticket.</dd>
-            </dl>
-          </aside>
+  <section class="section">
+    <div class="container">
+      <div class="frontier">
+        <div>
+          <p class="kicker">The dream</p>
+          <h2>Every release, attacked before it ships.</h2>
+          <p>
+            Today a serious attack simulation is an event: scheduled, expensive, and out of date by the next deploy. That shouldn’t be how defense works. Every company should have attackers on its own side that never stop.
+          </p>
+        </div>
+        <div>
+          <p class="axis y">↑ Attack skill</p>
+          <div class="chart-plot">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <rect x="50" y="0" width="50" height="50" fill="#9E1124" fill-opacity="0.05" />
+              <path d="M50 0V100M0 50H100" stroke="#CCC8BD" stroke-dasharray="4 4" vector-effect="non-scaling-stroke" />
+              <path d="M14 22Q24 78 78 80" fill="none" stroke="#8A8A93" stroke-width="1.5" stroke-dasharray="5 4" vector-effect="non-scaling-stroke" />
+              <path d="M40 62L76 28" stroke="#C29434" stroke-width="3" vector-effect="non-scaling-stroke" />
+            </svg>
+            <i style="left:14%;top:22%"></i><b style="left:18%;top:17%">Frontier models</b>
+            <i style="left:78%;top:80%"></i><b style="right:6%;top:86%">Commodity models</b>
+            <i class="us" style="left:79%;top:25%"></i><b class="us" style="right:6%;top:6%">Flameback</b>
+          </div>
+          <p class="axis x">Search per dollar →</p>
+          <p class="axis x">Where we’re headed, not measured results</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="band">
-    <div class="container rail">
-      <p class="rail-label">Where this goes</p>
-      <div class="rail-body">
-        <h2>Give defenders the unfair advantage.</h2>
-        <p>
-          Attackers have always had the edge, because they only need one way in. Make search nearly free and that flips: the defender gets to try everything first, on every change, every night.
-        </p>
-        <p>
-          We’re building the whole stack to get there: the attacker models, the verifier that proves what they find, and the GPU kernels that make running them cheap. And we’re building it to run inside your walls, so your code and data can stay there.
-        </p>
+  <section class="white-band">
+    <div class="container">
+      <p class="kicker">How it works</p>
+      <h2>Search wide. Prove everything.</h2>
+      <ol class="steps">
+        <li>
+          <div class="step-head"><span>01</span><svg viewBox="0 0 44 44" fill="none" stroke="#0E0E12" stroke-width="2" aria-hidden="true"><path d="M4 14V4H14M30 4H40V14M40 30V40H30M14 40H4V30" /><path d="M22 15l7 7-7 7-7-7z" fill="#9E1124" stroke="none" /></svg></div>
+          <h3>Scope</h3>
+          <p>You pick the target and set the limits.</p>
+        </li>
+        <li>
+          <div class="step-head"><span>02</span><svg viewBox="0 0 44 44" fill="none" stroke-width="2" aria-hidden="true"><path d="M4 6L38 22M4 17L38 22M4 28L38 22M4 39L38 22" stroke="#C29434" /><path d="M36 14l7 8-7 8-7-8z" fill="#0E0E12" /></svg></div>
+          <h3>Search</h3>
+          <p>The swarm tries path after path overnight and goes deep on the promising ones.</p>
+        </li>
+        <li>
+          <div class="step-head"><span>03</span><svg viewBox="0 0 44 44" fill="none" stroke="#0E0E12" stroke-width="2" aria-hidden="true"><path d="M22 3L39 10V24L22 41 5 24V10z" /><path d="M14 21l6 6 11-12" stroke="#9E1124" stroke-width="3.5" /></svg></div>
+          <h3>Verify</h3>
+          <p>Every finding is replayed. No proof, no report.</p>
+        </li>
+        <li>
+          <div class="step-head"><span>04</span><svg viewBox="0 0 44 44" fill="none" stroke="#0E0E12" stroke-width="2" aria-hidden="true"><path d="M37 14A17 17 0 1 0 39 25" /><path d="M39 4V15H28" stroke="#9E1124" /><path d="M22 16l6 6-6 6-6-6z" fill="#C29434" stroke="none" /></svg></div>
+          <h3>Fix</h3>
+          <p>You get the steps and a suggested fix. We keep retesting, so it can’t sneak back.</p>
+        </li>
+      </ol>
+      <div class="proof">
+        <AttackPaths />
+        <aside class="finding" aria-label="Illustrative example of a finding">
+          <p class="tag">Illustrative finding · Example</p>
+          <h3>Support agent reveals another customer’s invoice</h3>
+          <dl>
+            <dt>Status</dt>
+            <dd>Reproduced on replay</dd>
+            <dt>Steps</dt>
+            <dd>A support ticket contains hidden instructions. The agent follows them, looks up a different account and pastes the invoice into its reply.</dd>
+            <dt>Impact</dt>
+            <dd>Anyone who can open a ticket can read other customers’ billing data.</dd>
+            <dt>Suggested fix</dt>
+            <dd>Limit the invoice tool to the account that opened the ticket.</dd>
+          </dl>
+        </aside>
       </div>
     </div>
   </section>
 
-  <section class="band" id="contact">
-    <div class="container rail">
-      <p class="rail-label">Design partners</p>
-      <div class="rail-body">
+  <section class="section">
+    <div class="container">
+      <p class="kicker">Why now</p>
+      <h2>The window is closing.</h2>
+      <div class="three-col">
+        <article class="panel">
+          <h3>Attackers are faster.</h3>
+          <p>
+            In the first half of 2026, 88% of the exploitation CrowdStrike observed of vulnerabilities with a public proof of concept came within 48 hours of its release.
+            <a href="https://www.crowdstrike.com/en-us/press-releases/crowdstrike-2026-threat-hunting-report/">Source: CrowdStrike</a>
+          </p>
+        </article>
+        <article class="panel gold">
+          <h3>The target keeps moving.</h3>
+          <p>AI agents now hold tools, credentials and data. Every prompt, model or tool change can open a new way in.</p>
+        </article>
+        <article class="panel ink">
+          <h3>Defense has to get cheap.</h3>
+          <p>Attackers need one path. Defenders have to search all of them, so search has to be cheap enough to never stop.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="white-band">
+    <div class="container">
+      <p class="kicker">Explore Flameback</p>
+      <h2>Give defenders the unfair advantage.</h2>
+      <div class="three-col">
+        <a href="/thesis/" class="vcard">
+          <div class="vcard-art"><svg viewBox="0 0 280 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="c1Gold" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#E6C46A" />
+                  <stop offset="55%" stop-color="#C29434" />
+                  <stop offset="100%" stop-color="#86601A" />
+                </linearGradient>
+              </defs>
+              <polygon points="140,18 222,52 140,86 58,52" fill="#FFFFFF" stroke="#0E0E12" stroke-width="1.6" />
+              <polygon points="140,42 222,76 140,110 58,76" fill="none" stroke="url(#c1Gold)" stroke-width="2" />
+              <polygon points="140,66 222,100 140,134 58,100" fill="none" stroke="#9E1124" stroke-width="2" />
+              <polygon points="140,36 168,48 140,60 112,48" fill="#9E1124" />
+              <polygon points="140,44 152,49 140,54 128,49" fill="url(#c1Gold)" />
+            </svg></div>
+          <div class="vcard-body">
+            <p class="tag">Thesis</p>
+            <h3>Attackers, verifier, kernels</h3>
+            <p>The full stack that makes attacking yourself practically free.</p>
+            <span class="vcard-go">Read the thesis →</span>
+          </div>
+        </a>
+        <a href="/thesis/#walls" class="vcard">
+          <div class="vcard-art"><svg viewBox="0 0 280 140" aria-hidden="true">
+              <rect x="20" y="14" width="240" height="112" fill="#FFFFFF" stroke="#0E0E12" stroke-width="1.6" stroke-dasharray="5 4" />
+              <rect x="36" y="40" width="90" height="64" fill="#FAF9F6" stroke="#9E1124" stroke-width="1.8" />
+              <path d="M52 51l5 5-5 5-5-5z" fill="#9E1124" /><path d="M71 51l5 5-5 5-5-5z" fill="#C29434" /><path d="M90 51l5 5-5 5-5-5z" fill="#C29434" /><path d="M109 51l5 5-5 5-5-5z" fill="#9E1124" /><path d="M52 67l5 5-5 5-5-5z" fill="#C29434" /><path d="M71 67l5 5-5 5-5-5z" fill="#C29434" /><path d="M90 67l5 5-5 5-5-5z" fill="#9E1124" /><path d="M109 67l5 5-5 5-5-5z" fill="#C29434" /><path d="M52 83l5 5-5 5-5-5z" fill="#C29434" /><path d="M71 83l5 5-5 5-5-5z" fill="#9E1124" /><path d="M90 83l5 5-5 5-5-5z" fill="#C29434" /><path d="M109 83l5 5-5 5-5-5z" fill="#C29434" />
+              <path d="M126 72H164" stroke="#0E0E12" stroke-width="2" /><path d="M172 72l-10-5v10z" fill="#0E0E12" />
+              <rect x="172" y="40" width="72" height="64" fill="#0E0E12" /><rect x="172" y="40" width="72" height="4" fill="#C29434" />
+              <path d="M193 74l11 11 20-24" fill="none" stroke="#E6C46A" stroke-width="4" />
+            </svg></div>
+          <div class="vcard-body">
+            <p class="tag">Deployment</p>
+            <h3>Built to run inside your walls</h3>
+            <p>A swarm on your side of the line, with frontier models on call.</p>
+            <span class="vcard-go">See the design →</span>
+          </div>
+        </a>
+        <a href="/governance/" class="vcard">
+          <div class="vcard-art"><svg viewBox="0 0 280 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="c3Gold" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#E6C46A" />
+                  <stop offset="55%" stop-color="#C29434" />
+                  <stop offset="100%" stop-color="#86601A" />
+                </linearGradient>
+              </defs>
+              <polygon points="140,18 192,38 192,84 140,122 88,84 88,38" fill="#FFFFFF" stroke="#0E0E12" stroke-width="1.8" />
+              <polygon points="140,30 180,46 180,79 140,108 100,79 100,46" fill="none" stroke="url(#c3Gold)" stroke-width="1.6" />
+              <polyline points="122,68 135,81 160,54" fill="none" stroke="#9E1124" stroke-width="3" stroke-linecap="square" />
+            </svg></div>
+          <div class="vcard-body">
+            <p class="tag">Governance</p>
+            <h3>Only where invited</h3>
+            <p>Real attackers, firm rules about where they’re pointed.</p>
+            <span class="vcard-go">Read the rules →</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="surface-band" id="contact">
+    <div class="container contact-grid">
+      <div>
+        <p class="kicker">Design partners</p>
         <h2>Bring us something worth breaking.</h2>
         <p>
-          We’re choosing a small group of design partners to build this with. If you run AI agents with real tools and real data, point us at a staging system, set the scope, and we’ll go after it.
+          We’re choosing a small group of design partners to build this with. If you run AI agents with real tools and real data, point us at one and we’ll go after it.
         </p>
-        <PartnerCta />
       </div>
+      <PartnerCta />
     </div>
   </section>
 </BaseLayout>

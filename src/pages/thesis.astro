@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Specimen from "../components/Specimen.astro";
 ---
 
 <BaseLayout
@@ -9,78 +10,96 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   <section class="page-hero">
     <div class="container">
       <p class="eyebrow">Thesis</p>
-      <h1>Red teaming is a search problem.</h1>
+      <h1>Red teaming is <span class="accent">a search problem.</span></h1>
       <p class="lead">
-        Finding a non-obvious exploit means trying many paths, dropping most, and going deep on a few. How much you find depends on how much search you can afford. So we care about one number: <strong>cost per verified finding</strong>.
+        Finding a real exploit means trying many paths, dropping most, and going deep on a few. The more search you can afford, the more you find. So we care about one number: <strong>cost per verified finding</strong>.
       </p>
     </div>
   </section>
 
-  <section class="band">
-    <div class="container rail">
-      <p class="rail-label">Breadth</p>
-      <div class="rail-body">
-        <h2>Use small models for breadth.</h2>
-        <p>
-          Most of the work is reconnaissance and dead ends. Compact models trained to attack should do it for a fraction of what flagship models cost. That is how a swarm becomes something you can run every night.
-        </p>
+  <section class="section">
+    <div class="container">
+      <p class="kicker">Three bets</p>
+      <h2>Make search nearly free and the advantage flips.</h2>
+      <div class="three-col">
+        <article class="panel">
+          <p class="tag">Breadth</p>
+          <h3>Small models, everywhere at once</h3>
+          <p>Most of the work is reconnaissance and dead ends. Compact models trained to attack should do it for a fraction of what flagship models cost.</p>
+        </article>
+        <article class="panel gold">
+          <p class="tag">Depth</p>
+          <h3>Frontier models for the hard part</h3>
+          <p>When a path needs stronger reasoning, the swarm hands it up to a frontier model, if you want it to.</p>
+        </article>
+        <article class="panel ink">
+          <p class="tag">Proof</p>
+          <h3>Trust nothing until it reproduces</h3>
+          <p>AI models can report convincing bugs that aren’t real. A finding counts only when it can be replayed.</p>
+        </article>
       </div>
     </div>
   </section>
 
-  <section class="band">
-    <div class="container rail">
-      <p class="rail-label">Depth</p>
-      <div class="rail-body">
-        <h2>Save frontier models for depth.</h2>
-        <p>
-          Some paths need stronger reasoning. Those can be escalated to a frontier model, only if the customer approves it and the provider’s policies allow it.
-        </p>
-      </div>
+  <section class="white-band">
+    <div class="container">
+      <p class="kicker">The stack</p>
+      <h2>Attackers that get better every time they win.</h2>
+      <ol class="loop">
+        <li><h3>Train</h3><p>Compact models that learn to attack</p></li>
+        <li><h3>Speed up</h3><p>Custom GPU kernels that cut the cost of every attempt</p></li>
+        <li><h3>Swarm</h3><p>Overnight search across everything you changed</p></li>
+        <li><h3>Prove</h3><p>Only findings that reproduce survive</p></li>
+      </ol>
+      <p class="loop-back">What works in our own test environments trains the next swarm</p>
     </div>
   </section>
 
-  <section class="band">
-    <div class="container rail">
-      <p class="rail-label">Proof</p>
-      <div class="rail-body">
-        <h2>Trust nothing until it reproduces.</h2>
-        <p>
-          AI models can report convincing bugs that aren’t real. A finding counts only when it can be replayed.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section class="band">
-    <div class="container rail">
-      <p class="rail-label">Roadmap</p>
-      <div class="rail-body">
-        <h2>We’re building the whole stack.</h2>
-        <dl class="roadmap">
-          <dt>Now</dt>
-          <dd>The attack harness and verifier, running on open-weight models</dd>
-          <dt>Next</dt>
-          <dd>Specialized attacker models, trained where stock models fall short</dd>
-          <dt>Later</dt>
-          <dd>Custom GPU kernels and serving, to push the cost of search down further</dd>
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <section class="band">
-    <div class="container rail">
-      <p class="rail-label">The name</p>
-      <div class="rail-body wide name-grid">
-        <div>
-          <h2>Why “Flameback”</h2>
-          <p>
-            The black-rumped flameback is a golden-backed woodpecker found across South Asia. It taps its way along a tree until it finds what’s hiding underneath. That’s the job.
-          </p>
+  <section class="section" id="walls">
+    <div class="container">
+      <p class="kicker">Deployment</p>
+      <h2>Built to run inside your walls.</h2>
+      <p class="intro">We’re designing the swarm to live where your systems live, so your code and data can stay there.</p>
+      <div class="walls-wrap">
+        <div class="walls">
+          <p>Your environment</p>
+          <div class="walls-row">
+            <div><h3>Your systems</h3><ul><li>AI agents and their tools</li><li>APIs and logins</li><li>Tonight’s release</li></ul></div>
+            <span aria-hidden="true">←</span>
+            <div class="us"><h3>The swarm</h3><ul><li>Many small attacker models</li><li>Tries paths in parallel</li><li>Drops dead ends fast</li></ul></div>
+            <span aria-hidden="true">→</span>
+            <div><h3>The verifier</h3><ul><li>Replays every hit</li><li>Throws out false alarms</li><li>Writes the steps and the fix</li></ul></div>
+          </div>
         </div>
-        <img src="/assets/icon-light.png" alt="Geometric emblem of a flameback woodpecker with a crimson crest" class="bird" loading="lazy" />
+        <div class="outside">
+          <p><strong>Outside, only if you opt in:</strong> a frontier model takes the few paths the swarm can’t crack alone.</p>
+        </div>
       </div>
+    </div>
+  </section>
+
+  <section class="white-band">
+    <div class="container">
+      <p class="kicker">Where this goes</p>
+      <h2>We’re building the whole stack.</h2>
+      <ol class="steps three">
+        <li><div class="step-head"><span>Now</span></div><h3>The harness and verifier</h3><p>Running on open-weight models</p></li>
+        <li><div class="step-head"><span>Next</span></div><h3>Specialized attackers</h3><p>Trained where stock models fall short</p></li>
+        <li><div class="step-head"><span>Later</span></div><h3>Custom kernels and serving</h3><p>Pushing the cost of search toward zero</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container hero-grid">
+      <div class="name-copy">
+        <p class="kicker">The name</p>
+        <h2>Why “Flameback”</h2>
+        <p>
+          The black-rumped flameback is a golden-backed woodpecker found across South Asia. It taps its way along a tree until it finds what’s hiding underneath. That’s the job.
+        </p>
+      </div>
+      <Specimen caption="Dinopium benghalense" />
     </div>
   </section>
 </BaseLayout>
