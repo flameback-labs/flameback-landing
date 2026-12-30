@@ -1,0 +1,26 @@
+---
+// The emblem as live shapes. `focus` colors one part and mutes the rest.
+interface Props {
+  focus?: "head" | "wing" | "beak" | "body";
+}
+
+const { focus } = Astro.props;
+const id = `gold-${focus ?? "all"}`;
+const parts = [
+  { part: "wing", fill: `url(#${id})`, points: "265,287 372,287 190,469 33,519" },
+  { part: "wing", fill: `url(#${id})`, points: "391,305 419,326 400,394 298,495 155,541" },
+  { part: "body", fill: "#0E0E12", points: "517,201 538,211 489,260 526,389 400,541 338,492 422,408 441,343 467,361 421,252" },
+  { part: "head", fill: "#0E0E12", points: "363,133 457,133 496,166 383,229 387,261 291,261 316,236 303,175" },
+  { part: "head", fill: "#9E1124", points: "204,32 490,72 548,129 521,148 464,109 357,109 300,128" },
+  { part: "beak", fill: "#0E0E12", points: "563,141 727,169 554,198 510,178" },
+];
+const color = (p) => (!focus || p.part === focus ? (focus === "beak" || focus === "body" ? "#9E1124" : p.fill) : "#DAD5C9");
+---
+
+<defs>
+  <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#DDB657" /><stop offset="0.5" stop-color="#C29434" /><stop offset="1" stop-color="#86601A" />
+  </linearGradient>
+</defs>
+<g>{parts.slice(0, 3).map((p) => <polygon points={p.points} fill={color(p)} />)}</g>
+<g class="peck">{parts.slice(3).map((p) => <polygon points={p.points} fill={color(p)} />)}</g>

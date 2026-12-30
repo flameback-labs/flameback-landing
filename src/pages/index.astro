@@ -2,8 +2,9 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import AttackPaths from "../components/AttackPaths.astro";
 import PartnerCta from "../components/PartnerCta.astro";
-import Specimen from "../components/Specimen.astro";
+import Bird from "../components/Bird.astro";
 import Swarm from "../components/Swarm.astro";
+import Trunk from "../components/Trunk.astro";
 ---
 
 <BaseLayout
@@ -11,7 +12,7 @@ import Swarm from "../components/Swarm.astro";
   description="Flameback is building AI agents that fuzz your software every night and report only the bugs they can prove."
   showFooterCta={false}
 >
-  <section class="hero">
+  <section class="hero hero-bird">
     <div class="container hero-grid">
       <div>
         <p class="eyebrow">Agentic fuzzing</p>
@@ -23,12 +24,12 @@ import Swarm from "../components/Swarm.astro";
           <a href="/thesis/" class="btn-outline">Read the thesis</a>
         </PartnerCta>
       </div>
-      <Specimen caption="Built to find what’s hiding" />
+      <Trunk />
     </div>
   </section>
 
-  <div class="container">
-    <div class="promises">
+  <div class="promise-band">
+    <div class="container promises">
       <div><strong>Every <em>night</em></strong><span>We check everything, the same way the bad guys do</span></div>
       <div><strong>Every <em>release</em></strong><span>Attacked before it ships</span></div>
       <div><strong>Only <em>proof</em></strong><span>If it doesn’t reproduce, you don’t see it</span></div>
@@ -107,22 +108,22 @@ import Swarm from "../components/Swarm.astro";
       <h2>Search wide. Prove everything.</h2>
       <ol class="steps">
         <li>
-          <div class="step-head"><span>01</span><svg viewBox="0 0 44 44" fill="none" stroke="#0E0E12" stroke-width="2" aria-hidden="true"><path d="M4 14V4H14M30 4H40V14M40 30V40H30M14 40H4V30" /><path d="M22 15l7 7-7 7-7-7z" fill="#9E1124" stroke="none" /></svg></div>
+          <div class="step-head"><span>01</span><svg viewBox="20 20 720 535" aria-hidden="true"><Bird focus="head" /></svg></div>
           <h3>Scope</h3>
           <p>You pick the target and set the limits.</p>
         </li>
         <li>
-          <div class="step-head"><span>02</span><svg viewBox="0 0 44 44" fill="none" stroke-width="2" aria-hidden="true"><path d="M4 6L38 22M4 17L38 22M4 28L38 22M4 39L38 22" stroke="#C29434" /><path d="M36 14l7 8-7 8-7-8z" fill="#0E0E12" /></svg></div>
+          <div class="step-head"><span>02</span><svg viewBox="20 20 720 535" aria-hidden="true"><Bird focus="wing" /></svg></div>
           <h3>Search</h3>
           <p>Agents read the code, craft inputs and go deep wherever something looks off.</p>
         </li>
         <li>
-          <div class="step-head"><span>03</span><svg viewBox="0 0 44 44" fill="none" stroke="#0E0E12" stroke-width="2" aria-hidden="true"><path d="M22 3L39 10V24L22 41 5 24V10z" /><path d="M14 21l6 6 11-12" stroke="#9E1124" stroke-width="3.5" /></svg></div>
+          <div class="step-head"><span>03</span><svg viewBox="20 20 720 535" aria-hidden="true"><Bird focus="beak" /></svg></div>
           <h3>Verify</h3>
           <p>Every finding is replayed. No proof, no report.</p>
         </li>
         <li>
-          <div class="step-head"><span>04</span><svg viewBox="0 0 44 44" fill="none" stroke="#0E0E12" stroke-width="2" aria-hidden="true"><path d="M37 14A17 17 0 1 0 39 25" /><path d="M39 4V15H28" stroke="#9E1124" /><path d="M22 16l6 6-6 6-6-6z" fill="#C29434" stroke="none" /></svg></div>
+          <div class="step-head"><span>04</span><svg viewBox="20 20 720 535" aria-hidden="true"><Bird focus="body" /></svg></div>
           <h3>Fix</h3>
           <p>You get the steps and a suggested fix. We keep retesting, so it can’t sneak back.</p>
         </li>
@@ -240,7 +241,8 @@ import Swarm from "../components/Swarm.astro";
     </div>
   </section>
 
-  <section class="section band-dark" id="contact">
+  <section class="section band-dark closing" id="contact">
+    <svg class="wing" viewBox="33 287 387 254" aria-hidden="true"><Bird focus="wing" /></svg>
     <div class="container contact-grid">
       <div>
         <p class="kicker">Design partners</p>
