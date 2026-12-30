@@ -14,6 +14,7 @@
   --obsidian: #211817;
   --glow: #4A211D;
   --glow-gold: #4D381B;
+  --charcoal: #1F1A17;
   --obsidian-gold: #211B13;
   --sheen-gold: radial-gradient(ellipse at 14% 22%, var(--glow-gold), transparent 66%) var(--obsidian-gold);
   --dark-line: #4B3A36;
@@ -408,19 +409,19 @@ body {
   linear-gradient(225deg, var(--white) 50px, transparent 50.5px),
   linear-gradient(45deg, var(--paper) 50px, transparent 50.5px),
   radial-gradient(ellipse at 14% 22%, var(--glow), transparent 66%), var(--obsidian); padding: 104px 0; }
-.closing { position: relative; overflow: hidden; background: var(--sheen-gold); }
+.closing { position: relative; overflow: hidden; background: radial-gradient(ellipse at 14% 22%, #352B24, transparent 66%) var(--charcoal); }
 .closing h2 { max-width: 13ch; }
 .closing .contact-grid > div > p:not(.kicker, .cta-email) { max-width: 44ch; }
 .closing .container { position: relative; }
 .closing .contact-grid { grid-template-columns: 1fr; gap: 32px; }
-.closing .wing { position: absolute; right: -90px; bottom: 0; height: 88%; width: auto; }
+.closing .wing { position: absolute; left: 52%; bottom: 0; height: 88%; width: auto; }
 .closing .wing polygon:not([fill^="url"]) { display: none; }
 
 @media (max-width: 920px) {
   .hero-bird .hero-grid { grid-template-columns: 1fr; gap: 56px; }
   .hero-bird { padding-bottom: 96px; }
   .promises div:first-child { padding-left: 30px; }
-  .closing .wing { opacity: 0.16; }
+  .closing .wing { left: auto; right: -90px; opacity: 0.1; }
   .plate.high { display: none; }
 }
 @media (max-width: 700px) {
@@ -430,9 +431,10 @@ body {
   .band-dark { padding: 84px 0; }
 }
 
-/* One color per dark section: red for the attackers, gold for Flameback. Never blend the two. */
-.closing, .split .quote-wrap, .site-footer:has(.footer-bottom:first-child) { --dark-line: #4A3E2C; --on-dark-soft: #CFC7B8; }
-.site-footer:has(.footer-bottom:first-child) { background: var(--obsidian-gold); }
+/* One color per dark section: red for the attackers, gold for the quote. The closing section stays charcoal so its wings carry the gold. */
+.split .quote-wrap { --dark-line: #4A3E2C; --on-dark-soft: #CFC7B8; }
+.closing, .site-footer:has(.footer-bottom:first-child) { --dark-line: #45403A; --on-dark-soft: #E2DDD4; }
+.site-footer:has(.footer-bottom:first-child) { background: var(--charcoal); }
 .band-dark:not(.closing) .kicker { color: var(--on-dark-soft); }
 .band-dark:not(.closing) .ruled .panel p.stat { color: var(--on-dark); }
 .band-dark:not(.closing) .ruled .panel::before { background: #C4283C; }
