@@ -450,3 +450,4 @@ body {
 .fit-layer.us ul { list-style: none; display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 4px 24px; margin-top: 8px; font-size: 14px; color: var(--gold-light); }
 .fit figcaption { margin-top: auto; padding-top: 16px; font-size: 15px; font-weight: 500; }
 @media (max-width: 480px) { .fit-layer.us ul { grid-template-columns: 1fr; } }
+.access-note { margin-top: 18px; font-size: 13px; color: var(--muted); }

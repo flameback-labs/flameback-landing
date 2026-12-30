@@ -1,0 +1,19 @@
+---
+interface Props {
+  label?: string;
+}
+
+const { label = "Request access" } = Astro.props;
+const email = "founders@flamebacklabs.com";
+const body = "Company and website:\n\nWhat your security agents test:\n\nRough model usage today:\n";
+const plain = `mailto:${email}`;
+const href = `${plain}?subject=${encodeURIComponent("Access request")}&body=${encodeURIComponent(body)}`;
+---
+
+<div class="cta">
+  <div class="cta-actions">
+    <a href={href} class="btn-chamfer btn-crimson">{label}</a>
+    <slot />
+  </div>
+  <p class="cta-email">or write to <a href={plain}>{email}</a></p>
+</div>

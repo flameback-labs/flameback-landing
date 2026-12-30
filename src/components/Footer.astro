@@ -1,5 +1,5 @@
 ---
-import PartnerCta from "./PartnerCta.astro";
+import AccessCta from "./AccessCta.astro";
 
 interface Props {
   showCta?: boolean;
@@ -13,8 +13,8 @@ const { showCta = true } = Astro.props;
     {
       showCta && (
         <div class="footer-top" id="contact">
-          <h2>Test our models with your agents.</h2>
-          <PartnerCta />
+          <h2>Run your security agents at scale.</h2>
+          <AccessCta />
         </div>
       )
     }
