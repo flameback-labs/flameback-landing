@@ -42,9 +42,9 @@
     <section class="section">
       <div class="container">
         <div class="section-kicker mono">Fig 04 · Two-Tier Orchestration Inside Customer VPC</div>
-        <h2>Swarm coverage for the 99%. Frontier cyber escalation for the hardest 1%.</h2>
+        <h2>Swarm coverage for the 99%. Optional frontier escalation for the hardest 1%.</h2>
         <p class="section-intro">
-          Rather than spending flagship frontier capacity on routine reconnaissance, Flameback routes continuous nightly sweeps through our specialized models and escalates complex, high-impact findings to partner frontier cyber models under strict authorization.
+          By default, Flameback runs 100% inside your VPC or air-gapped enclave with zero external egress. Teams that opt into Tier 2 escalation route only scoped, high-signal findings to private cloud frontier endpoints (e.g., PrivateLink / Vertex) or zero-retention partner APIs.
         </p>
 
         <div class="diagram-box">
@@ -97,13 +97,14 @@
             <line x1="316" y1="160" x2="266" y2="160" stroke="#0E0E12" stroke-width="1.4" stroke-dasharray="4 3"/>
             <polygon points="260,160 269,155 269,165" fill="#0E0E12"/>
 
-            <!-- Right: Tier 2 Frontier Escalation + FDE -->
+            <!-- Right: Tier 2 Optional Frontier Escalation + FDE -->
             <g transform="translate(636, 52)">
-              <rect width="272" height="86" fill="#0E0E12"/>
+              <rect width="272" height="86" fill="#0E0E12" stroke="#C29434" stroke-width="1.2" stroke-dasharray="4 3"/>
               <rect width="272" height="4" fill="url(#goldTier)"/>
-              <text x="16" y="25" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#E6C46A" font-weight="600">TIER 2 · 1% APEX ESCALATION</text>
-              <text x="16" y="47" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#FAF9F6">Partner Frontier Cyber Models</text>
-              <text x="16" y="68" font-family="Inter, sans-serif" font-size="11" fill="#A1A1AA">Deep chained exploitation on complex paths</text>
+              <text x="16" y="24" font-family="JetBrains Mono, monospace" font-size="9" fill="#E6C46A" font-weight="600">TIER 2 · OPT-IN ESCALATION (1%)</text>
+              <text x="16" y="45" font-family="Inter, sans-serif" font-size="13.5" font-weight="600" fill="#FAF9F6">Partner Frontier Cyber Models</text>
+              <text x="16" y="63" font-family="JetBrains Mono, monospace" font-size="9" fill="#A1A1AA">Private cloud endpoint or ZDR API</text>
+              <text x="16" y="77" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#E6C46A">OFF BY DEFAULT IN AIR-GAPPED MODE</text>
             </g>
 
             <g transform="translate(636, 152)">
@@ -169,7 +170,7 @@
             <div class="panel-num mono">OPTION 01 / RECOMMENDED</div>
             <h3>Customer VPC Deployment</h3>
             <p>
-              Run Flameback weights and evaluation runners directly inside your AWS, GCP, or Azure VPC. Prompts, code, and target responses never leave your cloud boundary.
+              Run Flameback Tier 1 weights and evaluation runners directly inside your AWS, GCP, or Azure VPC. Prompts, code, and target responses stay inside your cloud boundary. Optional Tier 2 escalation runs over private cloud endpoints (PrivateLink / Vertex) or explicit opt-in zero-data-retention partner APIs.
             </p>
           </article>
 
@@ -177,7 +178,7 @@
             <div class="panel-num mono">OPTION 02 / AIR-GAPPED</div>
             <h3>On-Premise Self-Hosted</h3>
             <p>
-              Licensed container images and optimized kernel runtimes for regulated financial, defense, and critical-infrastructure environments with strict air-gap mandates.
+              Licensed container images and optimized kernel runtimes for regulated financial, defense, and critical-infrastructure networks. Runs Flameback Tier 1 models strictly offline with zero outbound network calls—external frontier escalation is disabled by default.
             </p>
           </article>
 
@@ -185,7 +186,7 @@
             <div class="panel-num mono">OPTION 03 / MANAGED</div>
             <h3>Dedicated Isolated API</h3>
             <p>
-              Single-tenant GPU clusters hosted by Flameback with zero data retention, mutual TLS, and instant scaling for rapid design-partner pilots.
+              Single-tenant GPU clusters hosted by Flameback with zero data retention, mutual TLS, and optional partner frontier escalation for rapid design-partner pilots.
             </p>
           </article>
         </div>
