@@ -5,26 +5,26 @@ import Specimen from "../components/Specimen.astro";
 
 <BaseLayout
   title="Thesis: finding exploits is a search problem | Flameback Labs"
-  description="How much you find depends on how much model inference you can afford. Why Flameback serves models built for one number: cost per verified finding."
+  description="How many bugs your agents find depends on how much inference you can afford. We’re building models around one metric: cost per verified finding."
 >
   <section class="page-hero">
     <div class="container">
       <p class="eyebrow">Thesis</p>
       <h1>Finding exploits is <span class="accent">a search problem.</span></h1>
       <p class="lead">
-        Security agents can now read code and aim every attempt. The more they can afford to try, the more they find, and what they pay for is model inference. So we build and serve models around one number: <strong>cost per verified finding</strong>.
+        Security agents can read code and target specific paths instead of guessing blindly. The more they can afford to try, the more they find, and inference is most of that cost. We’re building around one number: <strong>cost per verified finding</strong>.
       </p>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
-      <p class="kicker">Three bets</p>
-      <h2>Make inference nearly free and the advantage flips.</h2>
+      <p class="kicker">The approach</p>
+      <h2>Cheap inference lets defenders check as much as attackers.</h2>
       <div class="three-col">
         <article class="panel">
           <p class="tag">Breadth</p>
-          <h3>Small models, everywhere at once</h3>
+          <h3>Small models for high-volume tests</h3>
           <p>Finding bugs takes a huge number of attempts, and most are dead ends. Flagship models cost too much to check everything, every night. Compact models trained for security work don’t have to.</p>
         </article>
         <article class="panel gold">
@@ -34,7 +34,7 @@ import Specimen from "../components/Specimen.astro";
         </article>
         <article class="panel ink">
           <p class="tag">Proof</p>
-          <h3>Trust nothing until it reproduces</h3>
+          <h3>Only count bugs that reproduce</h3>
           <p>AI models can report convincing bugs that aren’t real. So we score our models only on findings that can be replayed.</p>
         </article>
       </div>
@@ -48,13 +48,13 @@ import Specimen from "../components/Specimen.astro";
       <div class="three-col">
         <article class="panel">
           <p class="tag">They refuse or restrict</p>
-          <h3>Models that finish the attack</h3>
-          <p>Everyday models back off when work looks like hacking, and the strongest cyber models are restricted. We’re building ours to finish the attack, for vetted teams with permission to test.</p>
+          <h3>Models that don’t refuse tests</h3>
+          <p>General models refuse tasks that look like hacking, and the strongest cyber models are restricted. We’re building models that run authorized tests without refusing.</p>
         </article>
         <article class="panel gold">
           <p class="tag">They’re priced high</p>
-          <h3>A billion tokens a night</h3>
-          <p>Flagship prices rule out swarms. We’re building compact models on custom GPU kernels to make that as routine as running your tests.</p>
+          <h3>Priced to run every night</h3>
+          <p>Flagship prices make nightly runs too expensive. We’re building compact models and custom GPU kernels so nightly checks are routine.</p>
         </article>
         <article class="panel ink">
           <p class="tag">They serve chat</p>
@@ -68,12 +68,12 @@ import Specimen from "../components/Specimen.astro";
   <section class="white-band">
     <div class="container">
       <p class="kicker">The stack</p>
-      <h2>Models that get better every time they win.</h2>
+      <h2>How the training and serving loop works.</h2>
       <ol class="loop">
-        <li><h3>Train</h3><p>Compact models that learn to attack</p></li>
+        <li><h3>Train</h3><p>Compact models trained to find bugs</p></li>
         <li><h3>Speed up</h3><p>Custom GPU kernels that cut the cost of every attempt</p></li>
         <li><h3>Serve</h3><p>Enough calls to check everything, every night</p></li>
-        <li><h3>Score</h3><p>Only findings that reproduce count</p></li>
+        <li><h3>Score</h3><p>In our own tests, only bugs that reproduce count</p></li>
       </ol>
       <p class="loop-back">What works in our own test environments trains the next model</p>
     </div>
@@ -82,8 +82,8 @@ import Specimen from "../components/Specimen.astro";
   <section class="section" id="walls">
     <div class="container">
       <p class="kicker">Deployment</p>
-      <h2>Our cloud, or inside your walls.</h2>
-      <p class="intro">Call our models through an API, or run them where your systems live, so your code and data can stay there. We’re designing for both.</p>
+      <h2>Our cloud, or your environment.</h2>
+      <p class="intro">You’ll be able to call our models through an API, or run them where your systems live, so your code and data can stay there.</p>
       <div class="walls-wrap">
         <div class="walls">
           <p>Your environment</p>
@@ -96,7 +96,7 @@ import Specimen from "../components/Specimen.astro";
           </div>
         </div>
         <div class="outside">
-          <p><strong>Outside, only if you opt in:</strong> a frontier model takes the few paths ours can’t crack alone.</p>
+          <p><strong>External, only if you opt in:</strong> a frontier model handles the hard leads ours can’t solve.</p>
         </div>
       </div>
     </div>
@@ -109,7 +109,7 @@ import Specimen from "../components/Specimen.astro";
       <ol class="steps three">
         <li><div class="step-head"><span>Now</span></div><h3>Open-weight models, served cheaply</h3><p>Tuned for agents that run all night</p></li>
         <li><div class="step-head"><span>Next</span></div><h3>Our own cyber models</h3><p>Trained where stock models fall short</p></li>
-        <li><div class="step-head"><span>Later</span></div><h3>Custom GPU kernels</h3><p>Pushing the cost of each attempt toward zero</p></li>
+        <li><div class="step-head"><span>Later</span></div><h3>Custom GPU kernels</h3><p>Lowering the cost per attempt even further</p></li>
       </ol>
     </div>
   </section>
@@ -120,7 +120,7 @@ import Specimen from "../components/Specimen.astro";
         <p class="kicker">The name</p>
         <h2>Why “Flameback”</h2>
         <p>
-          The black-rumped flameback is a golden-backed woodpecker found across South Asia. It taps its way along a tree until it finds what’s hiding underneath. That’s the job.
+          The black-rumped flameback is a golden-backed woodpecker from South Asia. It taps along a tree until it finds the bugs underneath, which is the idea behind our models.
         </p>
       </div>
       <Specimen caption="Dinopium benghalense" />

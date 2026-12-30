@@ -10,7 +10,7 @@ import Trunk from "../components/Trunk.astro";
 
 <BaseLayout
   title="Flameback Labs: model inference for cyber defense"
-  description="Flameback is building an inference service for security agents: specialized models that finish the job, cheap enough to check everything, every night."
+  description="Flameback is building model inference for security agents: models that don’t refuse security work, cheap enough to check everything, every night."
   showFooterCta={false}
 >
   <section class="hero hero-bird">
@@ -19,7 +19,7 @@ import Trunk from "../components/Trunk.astro";
         <p class="eyebrow">Model inference for cyber defense</p>
         <h1>Cyber models cheap enough <span class="accent">to check everything.</span></h1>
         <p class="lead">
-          Flameback is building the inference service for security agents: specialized models that finish the job, priced to run on everything you own, every night.
+          We’re building model inference for security agents: specialized models that don’t refuse security work, priced to check everything you run, every night.
         </p>
         <PartnerCta>
           <a href="/thesis/" class="btn-outline">Read the thesis</a>
@@ -32,8 +32,8 @@ import Trunk from "../components/Trunk.astro";
   <div class="promise-band">
     <div class="container promises">
       <div><strong>Every <em>night</em></strong><span>Check everything, the same way the bad guys do</span></div>
-      <div><strong>Every <em>attempt</em></strong><span>Models that finish the job instead of refusing it</span></div>
-      <div><strong>Your <em>agents</em></strong><span>Keep the tools you have. Swap in our models.</span></div>
+      <div><strong>No <em>refusals</em></strong><span>Our models do the security work others turn down</span></div>
+      <div><strong>Your <em>agents</em></strong><span>Use your own agents and plug in our models</span></div>
     </div>
   </div>
 
@@ -41,7 +41,7 @@ import Trunk from "../components/Trunk.astro";
     <div class="container">
       <div class="split">
       <figure class="quote-wrap">
-        <p class="kicker">The core asymmetry</p>
+        <p class="kicker">The cost gap</p>
         <blockquote cite="https://finance.yahoo.com/technology/ai/articles/jensen-huang-says-ai-models-223005415.html">
           “One model attacking us should be defended by <strong>swarms of free models</strong>. … [Y]ou can’t have asymmetry unless one side of it is <strong>practically free</strong>.”
         </blockquote>
@@ -53,13 +53,13 @@ import Trunk from "../components/Trunk.astro";
       </figure>
       <div class="frame">
         <Swarm />
-        <p>Red got in. Gray got stopped.</p>
+        <p>Red got through; gray was blocked.</p>
       </div>
       </div>
       <div class="three-col ruled">
         <article class="panel">
           <h3>Attackers test everything.</h3>
-          <p>Cheap models let them try every nook and cranny.</p>
+          <p>Cheap models let them test every nook and cranny.</p>
         </article>
         <article class="panel ink">
           <h3>Defenders can’t.</h3>
@@ -67,7 +67,7 @@ import Trunk from "../components/Trunk.astro";
         </article>
         <article class="panel gold">
           <h3>Flameback evens it up.</h3>
-          <p>Cheap, specialized models on the defenders’ side.</p>
+          <p>Cheap, specialized models built for defense teams.</p>
         </article>
       </div>
     </div>
@@ -77,10 +77,10 @@ import Trunk from "../components/Trunk.astro";
     <div class="container">
       <div class="frontier">
         <div>
-          <p class="kicker">The dream</p>
+          <p class="kicker">The goal</p>
           <h2>Check everything, every night.</h2>
           <p>
-            The bad guys check everything, every night. Defenders have the agents to do the same, but not the models: the strongest are restricted, and running them on everything costs too much. We’re building the models that fix that.
+            The bad guys already do this. Defenders have agents that could too, but the strongest models are restricted or too expensive to run on everything. We’re building models that fix that.
           </p>
         </div>
         <div>
@@ -106,26 +106,26 @@ import Trunk from "../components/Trunk.astro";
   <section class="section band-white">
     <div class="container">
       <p class="kicker">How it works</p>
-      <h2>Your agents. Our models.</h2>
+      <h2>Our models behind your agents.</h2>
       <ol class="steps">
         <li>
           <div class="step-head"><span>01</span><svg viewBox="20 20 720 535" aria-hidden="true"><Bird focus="head" /></svg></div>
           <h3>Connect</h3>
-          <p>Your agents call our models through an API, or inside your own walls.</p>
+          <p>You’ll call our models over an API, or run them inside your environment.</p>
         </li>
         <li>
           <div class="step-head"><span>02</span><svg viewBox="20 20 720 535" aria-hidden="true"><Bird focus="wing" /></svg></div>
           <h3>Search</h3>
-          <p>Small, fast models take on the huge number of cheap tries.</p>
+          <p>Small, fast models handle the high volume of basic checks.</p>
         </li>
         <li>
           <div class="step-head"><span>03</span><svg viewBox="20 20 720 535" aria-hidden="true"><Bird focus="beak" /></svg></div>
-          <h3>Go deep</h3>
+          <h3>Escalate</h3>
           <p>The few promising leads move up to a stronger model.</p>
         </li>
         <li>
           <div class="step-head"><span>04</span><svg viewBox="20 20 720 535" aria-hidden="true"><Bird focus="body" /></svg></div>
-          <h3>Get sharper</h3>
+          <h3>Improve</h3>
           <p>What works in our own test environments trains the next model.</p>
         </li>
       </ol>
@@ -164,8 +164,8 @@ import Trunk from "../components/Trunk.astro";
 
   <section class="section">
     <div class="container">
-      <p class="kicker">Explore Flameback</p>
-      <h2>Give defenders the unfair advantage.</h2>
+      <p class="kicker">Learn more</p>
+      <h2>How it’s built, where it runs and who can use it.</h2>
       <div class="three-col">
         <a href="/thesis/" class="vcard">
           <div class="vcard-art"><svg viewBox="0 0 280 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -185,7 +185,7 @@ import Trunk from "../components/Trunk.astro";
           <div class="vcard-body">
             <p class="tag">Thesis</p>
             <h3>Models, serving, kernels</h3>
-            <p>The full stack that makes finding your own bugs practically free.</p>
+            <p>How we’re making nightly security testing affordable to run.</p>
             <span class="vcard-go">Read the thesis →</span>
           </div>
         </a>
@@ -200,7 +200,7 @@ import Trunk from "../components/Trunk.astro";
             </svg></div>
           <div class="vcard-body">
             <p class="tag">Deployment</p>
-            <h3>Our cloud or your walls</h3>
+            <h3>Our cloud or your environment</h3>
             <p>Call our API, or run the models where your code already lives.</p>
             <span class="vcard-go">See the design →</span>
           </div>
@@ -221,7 +221,7 @@ import Trunk from "../components/Trunk.astro";
           <div class="vcard-body">
             <p class="tag">Governance</p>
             <h3>Vetted teams only</h3>
-            <p>Strong models, firm rules about who gets to use them.</p>
+            <p>Clear rules on who gets access and what they can test.</p>
             <span class="vcard-go">Read the rules →</span>
           </div>
         </a>
@@ -234,9 +234,9 @@ import Trunk from "../components/Trunk.astro";
     <div class="container contact-grid">
       <div>
         <p class="kicker">Design partners</p>
-        <h2>Bring us your hungriest agents.</h2>
+        <h2>Test our models with your agents.</h2>
         <p>
-          We’re choosing a small group of design partners who build or run security agents. If model costs or refusals are holding yours back, let’s fix that together.
+          We’re looking for a few design partners who build or run security agents. If model costs or refusals are getting in your way, email us.
         </p>
       </div>
       <PartnerCta />
