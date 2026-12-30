@@ -14,7 +14,8 @@
   --obsidian: #211817;
   --glow: #4A211D;
   --glow-gold: #4D381B;
-  --sheen: radial-gradient(ellipse at 12% 20%, var(--glow), transparent 58%), radial-gradient(ellipse at 92% 100%, var(--glow-gold), transparent 52%), linear-gradient(var(--obsidian), var(--obsidian));
+  --obsidian-gold: #211B13;
+  --sheen-gold: radial-gradient(ellipse at 14% 22%, var(--glow-gold), transparent 66%) var(--obsidian-gold);
   --dark-line: #4B3A36;
   --on-dark-soft: #D0C4BF;
   --on-dark: #F8F8FA;
@@ -340,7 +341,7 @@ body {
 
 /* Homepage surfaces: warm dark with a soft glow, thin rules instead of boxes */
 .band-white { background: var(--white); }
-.band-dark, .split .quote-wrap { background: var(--sheen); color: var(--on-dark); }
+.band-dark, .split .quote-wrap { background: var(--sheen-gold); color: var(--on-dark); }
 .band-dark .kicker, .split .kicker { color: var(--gold-light); }
 .band-dark :focus-visible, .split .quote-wrap :focus-visible { outline-color: var(--gold-light); }
 
@@ -406,8 +407,8 @@ body {
 .band-dark { background:
   linear-gradient(225deg, var(--white) 50px, transparent 50.5px),
   linear-gradient(45deg, var(--paper) 50px, transparent 50.5px),
-  var(--sheen); padding: 104px 0; }
-.closing { position: relative; overflow: hidden; background: var(--sheen); }
+  radial-gradient(ellipse at 14% 22%, var(--glow), transparent 66%), var(--obsidian); padding: 104px 0; }
+.closing { position: relative; overflow: hidden; background: var(--sheen-gold); }
 .closing h2 { max-width: 13ch; }
 .closing .contact-grid > div > p:not(.kicker, .cta-email) { max-width: 44ch; }
 .closing .container { position: relative; }
@@ -428,3 +429,10 @@ body {
   .promises div, .promises div:first-child { padding-left: 0; padding-right: 0; }
   .band-dark { padding: 84px 0; }
 }
+
+/* One color per dark section: red for the attackers, gold for Flameback. Never blend the two. */
+.closing, .split .quote-wrap, .site-footer:has(.footer-bottom:first-child) { --dark-line: #4A3E2C; --on-dark-soft: #CFC7B8; }
+.site-footer:has(.footer-bottom:first-child) { background: var(--obsidian-gold); }
+.band-dark:not(.closing) .kicker { color: var(--on-dark-soft); }
+.band-dark:not(.closing) .ruled .panel p.stat { color: var(--on-dark); }
+.band-dark:not(.closing) .ruled .panel::before { background: #C4283C; }
