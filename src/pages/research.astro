@@ -1,0 +1,176 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Research & Models — Flameback Labs"
+  description="Cyber post-training, modular LoRA adapters, adversarial reinforcement learning, and autoresearch-driven GPU kernel optimization at Flameback Labs."
+  ctaSubject="Flameback Labs — Research Inquiry"
+  footerHeading="Interested in our benchmarks or model architecture?"
+  footerDescription="We share technical evaluations and sandboxed pilot runs with vetted security engineering teams and research partners."
+  footerCtaLabel="Request Technical Briefing"
+  footerCtaSubject="Flameback Labs — Research Briefing"
+>
+  <section class="sub-hero">
+    <div class="container">
+      <div class="eyebrow mono">Research &amp; Model Engineering</div>
+      <h1>Compact cyber weights.<br /><span class="accent">Bare-metal throughput.</span></h1>
+      <p class="hero-lead">
+        Automated red teaming is an optimization problem measured in <strong>verified vulnerabilities discovered per dollar of compute</strong>. Our research agenda co-designs specialized adversarial models alongside the GPU kernels that serve them.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-kicker mono">Core Research Pillars</div>
+      <h2>Co-designing cyber specialization and kernel efficiency.</h2>
+
+      <div class="three-col">
+        <article class="panel">
+          <div class="panel-num mono">PILLAR 01 / CYBER POST-TRAINING</div>
+          <h3>Domain Fine-Tuning &amp; LoRA Adapters</h3>
+          <p>
+            General-purpose open weights lack structured proficiency across multi-turn exploitation, protocol fuzzing, and agentic tool manipulation.
+          </p>
+          <p>
+            We train compact base checkpoints on curated security corpora and maintain <strong>modular LoRA adapters specialized per attack surface</strong>—allowing rapid adaptation to customer architectures without retraining monolithic models.
+          </p>
+          <ul class="spec-list">
+            <li>Agentic prompt &amp; tool-boundary probing</li>
+            <li>Web, API, auth &amp; business-logic exploitation</li>
+            <li>Static &amp; dynamic codebase vulnerability analysis</li>
+          </ul>
+        </article>
+
+        <article class="panel gold-top">
+          <div class="panel-num mono">PILLAR 02 / REINFORCEMENT LEARNING</div>
+          <h3>RL Over Verified Exploit Trajectories</h3>
+          <p>
+            Supervised fine-tuning alone produces shallow, pattern-matched payloads that fail against hardened production targets.
+          </p>
+          <p>
+            Our models undergo <strong>outcome-verified reinforcement learning inside sandboxed cyber environments</strong>, rewarding complete, reproducible exploit chains and penalizing noisy false positives.
+          </p>
+          <ul class="spec-list">
+            <li>Multi-turn hypothesis generation &amp; backtracking</li>
+            <li>Deterministic PoC verification in isolated sandboxes</li>
+            <li>Continuous reward updates from novel defense patterns</li>
+          </ul>
+        </article>
+
+        <article class="panel ink-top">
+          <div class="panel-num mono">PILLAR 03 / KERNEL AUTORESEARCH</div>
+          <h3>Automated GPU Kernel Optimization</h3>
+          <p>
+            Standard inference engines optimize for interactive chat workloads on massive dense generalists—leaving substantial silicon efficiency untapped for compact, specialized architectures.
+          </p>
+          <p>
+            We run <strong>autonomous kernel-search loops</strong> that generate, benchmark, and verify custom CUDA and Triton kernels tuned specifically to our model topologies and LoRA execution paths.
+          </p>
+          <ul class="spec-list">
+            <li>Fused attention, quantization &amp; adapter kernels</li>
+            <li>Hardware-specific tuning across modern GPU fleets</li>
+            <li>Sustained throughput engineered for 1B+ nightly tokens</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="diagram-box">
+        <div class="section-kicker mono">Fig 03 · Co-Design Loop</div>
+        <svg viewBox="0 0 960 220" style="width:100%;height:auto;display:block;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flameback co-design pipeline from kernel autoresearch and cyber RL to verified evaluation">
+          <defs>
+            <linearGradient id="goldBar" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#B08630" />
+              <stop offset="35%" stop-color="#E6C46A" />
+              <stop offset="70%" stop-color="#C29434" />
+              <stop offset="100%" stop-color="#86601A" />
+            </linearGradient>
+          </defs>
+          <rect width="960" height="220" fill="#FAF9F6" stroke="#E2DFD7" />
+          <g transform="translate(28, 36)">
+            <rect width="196" height="122" fill="#FFFFFF" stroke="#0E0E12" stroke-width="1.5" />
+            <rect width="196" height="4" fill="#0E0E12" />
+            <text x="16" y="28" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#9E1124" font-weight="600">01 / POST-TRAINING</text>
+            <text x="16" y="52" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#0E0E12">Cyber SFT + LoRA</text>
+            <text x="16" y="74" font-family="Inter, sans-serif" font-size="11" fill="#52525B">Compact weights &amp; modular</text>
+            <text x="16" y="90" font-family="Inter, sans-serif" font-size="11" fill="#52525B">attack-surface adapters</text>
+            <text x="16" y="110" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#71717A">ZERO POLICY REFUSAL</text>
+          </g>
+          <line x1="224" y1="97" x2="262" y2="97" stroke="#0E0E12" stroke-width="1.6" />
+          <polygon points="268,97 259,92 259,102" fill="#0E0E12" />
+          <g transform="translate(268, 36)">
+            <rect width="196" height="122" fill="#FFFFFF" stroke="#0E0E12" stroke-width="1.5" />
+            <rect width="196" height="4" fill="url(#goldBar)" />
+            <text x="16" y="28" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#B08630" font-weight="600">02 / AUTORESEARCH</text>
+            <text x="16" y="52" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#0E0E12">Kernel Optimization</text>
+            <text x="16" y="74" font-family="Inter, sans-serif" font-size="11" fill="#52525B">Automated CUDA / Triton</text>
+            <text x="16" y="90" font-family="Inter, sans-serif" font-size="11" fill="#52525B">search for peak tok/$</text>
+            <text x="16" y="110" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#71717A">BARE-METAL SERVING</text>
+          </g>
+          <line x1="464" y1="97" x2="502" y2="97" stroke="#0E0E12" stroke-width="1.6" />
+          <polygon points="508,97 499,92 499,102" fill="#0E0E12" />
+          <g transform="translate(508, 36)">
+            <rect width="196" height="122" fill="#FFFFFF" stroke="#9E1124" stroke-width="1.8" />
+            <rect width="196" height="4" fill="#9E1124" />
+            <text x="16" y="28" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#9E1124" font-weight="600">03 / SWARM SEARCH</text>
+            <text x="16" y="52" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#0E0E12">Nightly Rollouts</text>
+            <text x="16" y="74" font-family="Inter, sans-serif" font-size="11" fill="#52525B">1B+ token evolutionary</text>
+            <text x="16" y="90" font-family="Inter, sans-serif" font-size="11" fill="#52525B">search &amp; multi-turn probing</text>
+            <text x="16" y="110" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#9E1124">HIGH-COVERAGE SWEEPS</text>
+          </g>
+          <line x1="704" y1="97" x2="742" y2="97" stroke="#9E1124" stroke-width="1.8" />
+          <polygon points="748,97 739,92 739,102" fill="#9E1124" />
+          <g transform="translate(748, 36)">
+            <rect width="184" height="122" fill="#0E0E12" />
+            <rect width="184" height="4" fill="url(#goldBar)" />
+            <text x="16" y="28" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#E6C46A" font-weight="600">04 / VERIFICATION</text>
+            <text x="16" y="52" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#FAF9F6">Verified Findings</text>
+            <text x="16" y="74" font-family="Inter, sans-serif" font-size="11" fill="#A1A1AA">Reproducible PoCs &amp;</text>
+            <text x="16" y="90" font-family="Inter, sans-serif" font-size="11" fill="#A1A1AA">opt-in frontier escalation</text>
+            <text x="16" y="110" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#E6C46A">RL FEEDBACK SIGNAL</text>
+          </g>
+          <path d="M 840 158 L 840 192 L 126 192 L 126 164" fill="none" stroke="#C29434" stroke-width="1.5" stroke-dasharray="5 4" />
+          <polygon points="126,158 121,167 131,167" fill="#C29434" />
+          <rect x="348" y="180" width="264" height="22" fill="#FAF9F6" />
+          <text x="480" y="195" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#86601A" letter-spacing="0.8">CONTINUOUS CYBER RL &amp; KERNEL FEEDBACK LOOP</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="white-band">
+    <div class="container">
+      <div class="section-kicker mono">Target Attack Surfaces</div>
+      <h2>Coverage across both AI-native systems and traditional software infrastructure.</h2>
+
+      <div class="two-col">
+        <article class="panel paper-bg">
+          <div class="panel-num mono">SURFACE A / AGENTIC &amp; LLM SYSTEMS</div>
+          <h3>Frontier Models, Agents &amp; Tool Pipelines</h3>
+          <p>
+            Modern AI deployments combine foundation models with tool calling, retrieval pipelines, MCP servers, and autonomous execution loops—creating compound failure modes invisible to static prompt lists.
+          </p>
+          <ul class="spec-list">
+            <li>Multi-turn jailbreaks &amp; indirect prompt injection</li>
+            <li>Unauthorized tool invocation, privilege escalation &amp; data exfiltration</li>
+            <li>System-prompt leakage, policy drift &amp; guardrail bypass regression</li>
+          </ul>
+        </article>
+
+        <article class="panel paper-bg gold-top">
+          <div class="panel-num mono">SURFACE B / APPLICATIONS &amp; INFRASTRUCTURE</div>
+          <h3>Codebases, APIs &amp; Enterprise Services</h3>
+          <p>
+            High-throughput adversarial search extends naturally into code auditing, API boundary fuzzing, and chained authentication flaws—catching subtle defects before they reach production.
+          </p>
+          <ul class="spec-list">
+            <li>Automated source-code vulnerability triage &amp; exploit verification</li>
+            <li>REST/GraphQL authorization bypasses &amp; multi-step business logic flaws</li>
+            <li>Continuous pre-release regression testing wired into CI/CD</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

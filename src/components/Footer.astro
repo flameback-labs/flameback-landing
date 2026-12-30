@@ -1,0 +1,51 @@
+---
+interface Props {
+  heading?: string;
+  description?: string;
+  ctaLabel?: string;
+  ctaSubject?: string;
+}
+
+const {
+  heading = "Continuous adversarial testing at billion-token scale.",
+  description = "Reach out directly to discuss a scoped VPC pilot or frontier model partnership.",
+  ctaLabel = "Contact Team",
+  ctaSubject = "Flameback Labs — Inquiry",
+} = Astro.props;
+---
+
+<footer>
+  <div class="container">
+    <div class="footer-cta">
+      <div>
+        <h2>{heading}</h2>
+        <p>{description}</p>
+      </div>
+      <div class="footer-right">
+        <div class="footer-logo">
+          <img src="/assets/lockup-dark.png" alt="Flameback Labs" />
+        </div>
+        <a
+          href={`mailto:founders@flamebacklabs.com?subject=${encodeURIComponent(ctaSubject)}`}
+          class="btn-chamfer btn-crimson"
+        >
+          {ctaLabel}
+        </a>
+        <a href="mailto:founders@flamebacklabs.com" class="footer-email mono">
+          founders@flamebacklabs.com
+        </a>
+      </div>
+    </div>
+    <div class="footer-nav mono">
+      <a href="/">Home</a>
+      <a href="/research/">Research</a>
+      <a href="/deployments/">Deployments</a>
+      <a href="/governance/">Governance</a>
+      <a href="/company/">Company</a>
+    </div>
+    <div class="footer-bottom mono">
+      <span>© 2026 Flameback Labs, Inc.</span>
+      <span>flamebacklabs.com · flamebackresearch.com</span>
+    </div>
+  </div>
+</footer>

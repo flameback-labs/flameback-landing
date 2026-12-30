@@ -1,0 +1,48 @@
+---
+interface Props {
+  ctaSubject?: string;
+}
+
+const { ctaSubject = "Flameback Labs — Evaluation Access" } = Astro.props;
+const pathname = Astro.url.pathname;
+
+const navItems = [
+  { href: "/research/", label: "Research" },
+  { href: "/deployments/", label: "Deployments" },
+  { href: "/governance/", label: "Governance" },
+  { href: "/company/", label: "Company" },
+];
+
+const isActive = (href: string) =>
+  pathname === href || pathname === href.replace(/\/$/, "");
+---
+
+<header>
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">
+      <img src="/assets/lockup-light.png" alt="Flameback Labs" />
+    </a>
+    <button
+      class="mobile-toggle mono"
+      type="button"
+      onclick="document.getElementById('navLinks')?.classList.toggle('open')"
+    >
+      Menu
+    </button>
+    <nav class="nav-links" id="navLinks">
+      {
+        navItems.map((item) => (
+          <a href={item.href} class={isActive(item.href) ? "active" : undefined}>
+            {item.label}
+          </a>
+        ))
+      }
+      <a
+        href={`mailto:founders@flamebacklabs.com?subject=${encodeURIComponent(ctaSubject)}`}
+        class="btn-chamfer btn-ink"
+      >
+        Request Access
+      </a>
+    </nav>
+  </div>
+</header>
