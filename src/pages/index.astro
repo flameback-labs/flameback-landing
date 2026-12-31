@@ -1,17 +1,17 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import AttackPaths from "../components/AttackPaths.astro";
-import AccessCta from "../components/AccessCta.astro";
 import Fit from "../components/Fit.astro";
-import Bird from "../components/Bird.astro";
-import Swarm from "../components/Swarm.astro";
+import ResearchList from "../components/ResearchList.astro";
+import { publications } from "../lib/research";
 import Trunk from "../components/Trunk.astro";
+
+const latest = (await publications()).slice(0, 3);
 ---
 
 <BaseLayout
-  title="Flameback Labs: model inference for cyber defense"
-  description="Specialized AI inference for security agents. Run more security tests, cover more of your software, and reduce the cost of every verified finding."
-  showFooterCta={false}
+  title="Flameback Labs | Model inference for cyber defense"
+  description="Flameback Labs is building specialized AI models and inference infrastructure to make continuous security testing affordable."
 >
   <section class="hero hero-bird">
     <div class="container hero-grid">
@@ -19,228 +19,63 @@ import Trunk from "../components/Trunk.astro";
         <p class="eyebrow">Model inference for cyber defense</p>
         <h1>Check everything. <span class="accent">Every night.</span></h1>
         <p class="lead">
-          Specialized AI inference for security agents. Run more security tests, cover more of your software, and reduce the cost of every verified finding.
+          Flameback Labs is building specialized AI models and inference infrastructure to make continuous security testing affordable.
         </p>
-        <AccessCta>
-          <a href="/thesis/" class="btn-outline">Read the thesis</a>
-        </AccessCta>
-        <p class="access-note">For verified organizations and authorized security testing only.</p>
+        <p class="lead">
+          We believe defenders should be able to run as many agents as they need, as often as they need them.
+        </p>
+        <div class="cta-actions">
+          <a href="/thesis/" class="btn-chamfer btn-crimson">Read our thesis <span aria-hidden="true">→</span></a>
+          <a href="#contact" class="btn-outline">Get in touch</a>
+        </div>
       </div>
       <Trunk />
     </div>
   </section>
 
-  <div class="promise-band">
-    <div class="container promises">
-      <div><strong>Lower <em>cost</em></strong><span>Priced so your agents can test everything you run</span></div>
-      <div><strong>Authorized <em>testing</em></strong><span>Models built for real security work by vetted teams</span></div>
-      <div><strong>Your <em>agents</em></strong><span>Use your own agents and plug in our models</span></div>
-    </div>
-  </div>
-
-  <section class="section band-white">
+  <section class="white-band economics">
     <div class="container">
       <div class="split">
-      <figure class="quote-wrap">
-        <p class="kicker">The cost gap</p>
-        <blockquote cite="https://finance.yahoo.com/technology/ai/articles/jensen-huang-says-ai-models-223005415.html">
-          “One model attacking us should be defended by <strong>swarms of free models</strong>. … [Y]ou can’t have asymmetry unless one side of it is <strong>practically free</strong>.”
-        </blockquote>
-        <figcaption>
-          <strong>Jensen Huang</strong>, NVIDIA CEO, on No Priors, December 2026.
-          <a href="https://finance.yahoo.com/technology/ai/articles/jensen-huang-says-ai-models-223005415.html">Reported by Yahoo Finance</a>.
-          <small>Flameback Labs is not affiliated with or endorsed by NVIDIA.</small>
-        </figcaption>
-      </figure>
-      <div class="frame">
-        <Swarm />
-        <p>Red got through; gray was blocked.</p>
-      </div>
-      </div>
-      <div class="three-col ruled">
-        <article class="panel">
-          <h3>Attackers test everything.</h3>
-          <p>Cheap models let them test every nook and cranny.</p>
-        </article>
-        <article class="panel ink">
-          <h3>Defenders can’t.</h3>
-          <p>Frontier models are restricted, or too expensive to point at everything.</p>
-        </article>
-        <article class="panel gold">
-          <h3>Flameback evens it up.</h3>
-          <p>Cost-efficient inference, built for defense teams.</p>
-        </article>
+        <div class="metric">
+          <p class="kicker">The economics of testing</p>
+          <h2>What does it cost to find one real bug?</h2>
+          <p>A security agent might run hundreds of checks before it finds a bug. Even the checks that turn up nothing cost money.</p>
+          <p>That’s why we care about <strong>cost per verified finding</strong>. Divide the total inference cost of a run by the number of distinct bugs the team can reproduce.</p>
+        </div>
+        <AttackPaths />
       </div>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
-      <div class="frontier">
-        <div>
-          <p class="kicker">The goal</p>
-          <h2>Strong enough to find bugs, priced to run nightly.</h2>
-          <p>
-            Frontier models find hard bugs but cost too much to run on everything. Commodity models are affordable but aren’t trained for security. Flameback is building smaller models trained for security work and priced for nightly runs.
-          </p>
+      <div class="approach">
+        <div class="name-copy">
+          <p class="kicker">What we’re building</p>
+          <h2>Your agents. Our models.</h2>
+          <p>Your security agents decide what to test. We’re building the models they call and the infrastructure that runs those models.</p>
+          <p>We’re exploring how to run routine checks in overnight batches on compact models. That leaves more of the budget for larger models when a case needs a closer look.</p>
+          <a class="text-link" href="/thesis/">Explore our approach <span aria-hidden="true">→</span></a>
         </div>
-        <div>
-          <p class="axis y">↑ Attack skill</p>
-          <div class="chart-plot">
-            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-              <rect x="50" y="0" width="50" height="50" fill="#9E1124" fill-opacity="0.05" />
-              <path d="M50 0V100M0 50H100" stroke="#CCC8BD" stroke-dasharray="4 4" vector-effect="non-scaling-stroke" />
-              <path d="M14 22Q24 78 78 80" fill="none" stroke="#8A8A93" stroke-width="1.5" stroke-dasharray="5 4" vector-effect="non-scaling-stroke" />
-              <path d="M40 62L76 28" stroke="#C29434" stroke-width="3" vector-effect="non-scaling-stroke" />
-            </svg>
-            <i style="left:14%;top:22%"></i><b style="left:18%;top:17%">Frontier models</b>
-            <i style="left:78%;top:80%"></i><b style="right:6%;top:86%">Commodity models</b>
-            <i class="us" style="left:79%;top:25%"></i><b class="us" style="right:6%;top:6%">Flameback</b>
-          </div>
-          <p class="axis x">Search per dollar →</p>
-          <p class="axis x">Design target, not measured results</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section band-white">
-    <div class="container">
-      <p class="kicker">How it works</p>
-      <h2>Our models behind your agents.</h2>
-      <ol class="steps">
-        <li>
-          <div class="step-head"><span>01</span><svg viewBox="20 20 720 535" aria-hidden="true"><Bird focus="head" /></svg></div>
-          <h3>Connect</h3>
-          <p>You’ll call our models over an API, or run them inside your environment.</p>
-        </li>
-        <li>
-          <div class="step-head"><span>02</span><svg viewBox="20 20 720 535" aria-hidden="true"><Bird focus="wing" /></svg></div>
-          <h3>Search</h3>
-          <p>Small, fast models handle the high volume of basic checks.</p>
-        </li>
-        <li>
-          <div class="step-head"><span>03</span><svg viewBox="20 20 720 535" aria-hidden="true"><Bird focus="beak" /></svg></div>
-          <h3>Escalate</h3>
-          <p>The few promising leads move up to a stronger model.</p>
-        </li>
-        <li>
-          <div class="step-head"><span>04</span><svg viewBox="20 20 720 535" aria-hidden="true"><Bird focus="body" /></svg></div>
-          <h3>Improve</h3>
-          <p>What works in our own test environments trains the next model.</p>
-        </li>
-      </ol>
-      <div class="proof">
-        <AttackPaths />
         <Fit />
       </div>
-    </div>
-  </section>
-
-  <section class="section band-dark">
-    <div class="container">
-      <p class="kicker">Why now</p>
-      <h2>Attackers already have this.</h2>
-      <div class="three-col ruled">
-        <article class="panel">
-          <p class="stat">$25</p>
-          <h3>Average AI cost per target</h3>
-          <p>One hacker sent agents on cheap Chinese models at online stores. At least 27 were breached and 600,000 cards stolen. <a href="https://gambit.security/blog-posts/autonomous-ai-agents-online-retailers-25-a-company">Gambit Security</a></p>
-        </article>
-        <article class="panel gold">
-          <p class="stat">10 of 19</p>
-          <h3>Targets broken into</h3>
-          <p>A small crew ran DeepSeek and GLM agents against chip, defense and civil society groups. <a href="https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks/">Palo Alto Unit 42</a></p>
-        </article>
-        <article class="panel ink">
-          <p class="stat">11 minutes</p>
-          <h3>To exploit an unknown bug</h3>
-          <p>AI agents mapped a medical imaging app, found a flaw nobody had reported, and used it. <a href="https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/">AWS Security</a></p>
-        </article>
-      </div>
-      <p class="callout">Kimi K3.1 Pro is free to download. In UK government tests it hacked about as well as Claude Mythos 5, and <strong>refused nothing</strong>. <a href="https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges">UK AI Security Institute</a></p>
-      <p class="callout-next">They check everything, every night. Your agents need models that can keep up.</p>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <p class="kicker">Learn more</p>
-      <h2>How it’s built, where it runs and who can use it.</h2>
-      <div class="three-col">
-        <a href="/thesis/" class="vcard">
-          <div class="vcard-art"><svg viewBox="0 0 280 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <defs>
-                <linearGradient id="c1Gold" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#E6C46A" />
-                  <stop offset="55%" stop-color="#C29434" />
-                  <stop offset="100%" stop-color="#86601A" />
-                </linearGradient>
-              </defs>
-              <polygon points="140,18 222,52 140,86 58,52" fill="#FFFFFF" stroke="#0E0E12" stroke-width="1.6" />
-              <polygon points="140,42 222,76 140,110 58,76" fill="none" stroke="url(#c1Gold)" stroke-width="2" />
-              <polygon points="140,66 222,100 140,134 58,100" fill="none" stroke="#9E1124" stroke-width="2" />
-              <polygon points="140,36 168,48 140,60 112,48" fill="#9E1124" />
-              <polygon points="140,44 152,49 140,54 128,49" fill="url(#c1Gold)" />
-            </svg></div>
-          <div class="vcard-body">
-            <p class="tag">Thesis</p>
-            <h3>Models, serving, kernels</h3>
-            <p>How we’re making nightly security testing affordable to run.</p>
-            <span class="vcard-go">Read the thesis →</span>
-          </div>
-        </a>
-        <a href="/thesis/#walls" class="vcard">
-          <div class="vcard-art"><svg viewBox="0 0 280 140" aria-hidden="true">
-              <rect x="20" y="14" width="240" height="112" fill="#FFFFFF" stroke="#0E0E12" stroke-width="1.6" stroke-dasharray="5 4" />
-              <rect x="36" y="40" width="90" height="64" fill="#FAF9F6" stroke="#9E1124" stroke-width="1.8" />
-              <path d="M52 51l5 5-5 5-5-5z" fill="#9E1124" /><path d="M71 51l5 5-5 5-5-5z" fill="#C29434" /><path d="M90 51l5 5-5 5-5-5z" fill="#C29434" /><path d="M109 51l5 5-5 5-5-5z" fill="#9E1124" /><path d="M52 67l5 5-5 5-5-5z" fill="#C29434" /><path d="M71 67l5 5-5 5-5-5z" fill="#C29434" /><path d="M90 67l5 5-5 5-5-5z" fill="#9E1124" /><path d="M109 67l5 5-5 5-5-5z" fill="#C29434" /><path d="M52 83l5 5-5 5-5-5z" fill="#C29434" /><path d="M71 83l5 5-5 5-5-5z" fill="#9E1124" /><path d="M90 83l5 5-5 5-5-5z" fill="#C29434" /><path d="M109 83l5 5-5 5-5-5z" fill="#C29434" />
-              <path d="M126 72H164" stroke="#0E0E12" stroke-width="2" /><path d="M172 72l-10-5v10z" fill="#0E0E12" />
-              <rect x="172" y="40" width="72" height="64" fill="#0E0E12" /><rect x="172" y="40" width="72" height="4" fill="#C29434" />
-              <path d="M193 74l11 11 20-24" fill="none" stroke="#E6C46A" stroke-width="4" />
-            </svg></div>
-          <div class="vcard-body">
-            <p class="tag">Deployment</p>
-            <h3>Our cloud or your environment</h3>
-            <p>Call our API, or run the models where your code already lives.</p>
-            <span class="vcard-go">See the design →</span>
-          </div>
-        </a>
-        <a href="/governance/" class="vcard">
-          <div class="vcard-art"><svg viewBox="0 0 280 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <defs>
-                <linearGradient id="c3Gold" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#E6C46A" />
-                  <stop offset="55%" stop-color="#C29434" />
-                  <stop offset="100%" stop-color="#86601A" />
-                </linearGradient>
-              </defs>
-              <polygon points="140,18 192,38 192,84 140,122 88,84 88,38" fill="#FFFFFF" stroke="#0E0E12" stroke-width="1.8" />
-              <polygon points="140,30 180,46 180,79 140,108 100,79 100,46" fill="none" stroke="url(#c3Gold)" stroke-width="1.6" />
-              <polyline points="122,68 135,81 160,54" fill="none" stroke="#9E1124" stroke-width="3" stroke-linecap="square" />
-            </svg></div>
-          <div class="vcard-body">
-            <p class="tag">Governance</p>
-            <h3>Vetted teams only</h3>
-            <p>Clear rules on who gets access and what they can test.</p>
-            <span class="vcard-go">Read the rules →</span>
-          </div>
-        </a>
+      <div class="responsibility">
+        <div>
+          <p class="kicker">Governance</p>
+          <h2>Authorized testing only.</h2>
+          <p>We limit access to verified organizations testing systems they own or have permission to assess. We won’t train shared models on customer data without explicit written consent.</p>
+        </div>
+        <a class="btn-outline" href="/governance/">Read our commitments</a>
       </div>
     </div>
   </section>
-
-  <section class="section band-dark closing" id="contact">
-    <svg class="wing" viewBox="33 287 387 254" aria-hidden="true"><Bird focus="wing" /></svg>
-    <div class="container contact-grid">
-      <div>
-        <p class="kicker">Request access</p>
-        <h2>Run your security agents at scale.</h2>
-        <p>
-          Tell us who you are, what your agents test and how much they run. We verify every organization before giving access.
-        </p>
+  {latest.length >= 2 && (
+    <section class="white-band">
+      <div class="container">
+        <h2>Latest research</h2>
+        <ResearchList entries={latest} />
+        <a class="text-link" href="/research/">All research <span aria-hidden="true">→</span></a>
       </div>
-      <AccessCta />
-    </div>
-  </section>
+    </section>
+  )}
 </BaseLayout>

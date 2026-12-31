@@ -1,31 +1,33 @@
 ---
-import AccessCta from "./AccessCta.astro";
+import Bird from "./Bird.astro";
 
-interface Props {
-  showCta?: boolean;
-}
-
-const { showCta = true } = Astro.props;
+import { email } from "../lib/contact";
 ---
 
 <footer class="site-footer">
+  <div id="contact" class="closing">
+    <svg class="wing" viewBox="33 287 387 254" aria-hidden="true"><Bird focus="wing" /></svg>
+    <div class="container">
+      <p class="kicker">Contact</p>
+      <h2>Let’s talk.</h2>
+      <p>Get in touch about commercial enquiries, research collaborations or general questions about Flameback Labs.</p>
+      <a class="contact-email" href={`mailto:${email}`}>{email} <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
   <div class="container">
-    {
-      showCta && (
-        <div class="footer-top" id="contact">
-          <h2>Run your security agents at scale.</h2>
-          <AccessCta />
-        </div>
-      )
-    }
     <div class="footer-bottom">
       <img src="/assets/lockup-small-dark.png" alt="Flameback Labs" width="860" height="210" loading="lazy" />
       <nav class="footer-nav" aria-label="Footer">
         <a href="/">Home</a>
+        <a href="/research/">Research</a>
         <a href="/thesis/">Thesis</a>
         <a href="/governance/">Governance</a>
+        <a href="/company/">Company</a>
+        <a href="/security/">Security</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/rss.xml">RSS</a>
       </nav>
-      <p>© 2026 Flameback Labs</p>
+      <p>© {new Date().getUTCFullYear()} Flameback Labs</p>
     </div>
   </div>
 </footer>

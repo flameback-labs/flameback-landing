@@ -1,0 +1,114 @@
+---
+import "katex/dist/katex.min.css";
+import "../../../styles/article.css";
+import { render } from "astro:content";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { formatDate, isPublished, publications, readingTime, type Publication } from "../../../lib/research";
+
+export async function getStaticPaths() {
+  return (await publications(true)).map(entry => ({
+    params: { id: entry.id }, props: { entry },
+  }));
+}
+
+interface Props { entry: Publication }
+const { entry } = Astro.props;
+const { data } = entry;
+const { Content, headings } = await render(entry);
+const sections = headings.filter(heading => heading.depth === 2);
+const preview = !isPublished(entry);
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const bibText = (value: string) => value.replace(/[{}]/g, "").replace(/[%&#_$]/g, "\\$&");
+const citation = `@misc{flameback-${entry.id},
+  title = {{${bibText(data.title)}}},
+  author = {{${bibText(data.author)}}},
+  year = {${data.date.getUTCFullYear()}},
+  url = {${url}}
+}`;
+---
+
+<BaseLayout
+  title={`${data.title} | Flameback Labs Research`}
+  description={data.description}
+  article={data}
+  preview={preview}
+>
+  <article class="publication">
+    <header class="page-hero">
+      <div class="container">
+        <p class="eyebrow"><a href="/research/">Research</a> / {data.category}</p>
+        {preview && <p class="preview-note">Local preview · Unpublished</p>}
+        <h1>{data.title}</h1>
+        <p class="lead">{data.description}</p>
+        <div class="byline">
+          <strong>{data.author}</strong>
+          <time datetime={data.date.toISOString()}>{formatDate(data.date)}</time>
+          <span>{readingTime(entry)} min read</span>
+        </div>
+      </div>
+    </header>
+    <div class="white-band">
+      <div class="container reading-grid">
+        <aside>
+          {sections.length > 1 && (
+            <nav aria-label="Article sections">
+              <p class="kicker">In this article</p>
+              {sections.map(({ slug, text }) => <a href={`#${slug}`}>{text}</a>)}
+            </nav>
+          )}
+          <a class="btn-outline" href={`data:text/plain;charset=utf-8,${encodeURIComponent(citation)}`} download={`${entry.id}.bib`}>Cite with BibTeX ↓</a>
+          {data.paper && <a class="btn-outline" href="paper.pdf" download={`${entry.id}.pdf`}>Download PDF ↓</a>}
+          {data.tags.length > 0 && <p class="topics">{data.tags.join(" · ")}</p>}
+        </aside>
+        <div>
+          <div class="prose"><Content /></div>
+          {data.revisions.length > 0 && (
+            <section class="revisions">
+              <h2>Revision history</h2>
+              {data.revisions.map(({ date, note }) => (
+                <p><time datetime={date.toISOString()}>{formatDate(date)}</time> · {note}</p>
+              ))}
+            </section>
+          )}
+          <div class="article-end">
+            <a href="/research/">← All research</a>
+            <a href="/rss.xml">RSS feed ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<script>
+  for (const heading of document.querySelectorAll(".prose :is(h2, h3)[id]:not(.sr-only)")) {
+    const link = document.createElement("a");
+    link.href = "#" + heading.id;
+    link.className = "section-anchor";
+    link.setAttribute("aria-label", "Link to " + heading.textContent);
+    link.textContent = "#";
+    heading.append(link);
+  }
+
+  if (navigator.clipboard) {
+    for (const block of document.querySelectorAll(".prose pre")) {
+      const code = block.querySelector("code");
+      if (!code) continue;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "copy-code";
+      button.textContent = "Copy code";
+      button.setAttribute("aria-live", "polite");
+      button.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(code.textContent ?? "");
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Select the code to copy";
+        }
+        setTimeout(() => { button.textContent = "Copy code"; }, 2400);
+      });
+      block.before(button);
+    }
+  }
+</script>

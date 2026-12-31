@@ -2,9 +2,9 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 const rules = [
-  ["Known customers only.", "We verify every organization before it can use our models. No anonymous access."],
+  ["Known customers only.", "We verify every organization before it can use our models. We don’t allow anonymous access."],
   ["Authorized targets only.", "Customers agree in writing to test only systems they own or have permission to test."],
-  ["A way to stop.", "Every customer has a named contact, and we can cut off access immediately if something looks wrong."],
+  ["Suspending access.", "Every customer has a named contact, and we can cut off access immediately if something looks wrong."],
   ["Your data stays yours.", "We never train shared models on your prompts, code or findings without your explicit written consent."],
   ["No surprise third parties.", "We tell you where your models run and which other providers are involved before you start."],
   ["Responsible disclosure.", "If we find a flaw in someone else’s software, we follow coordinated disclosure."],
@@ -12,15 +12,15 @@ const rules = [
 ---
 
 <BaseLayout
-  title="Governance: vetted teams only | Flameback Labs"
-  description="Our commitments for everyone who uses our models: known customers, authorized targets, a way to stop, and your data stays yours."
+  title="Governance | Flameback Labs"
+  description="Our commitments on authorized security testing, data use, access controls and responsible disclosure."
 >
   <section class="page-hero">
     <div class="container">
       <p class="eyebrow">Governance</p>
-      <h1>Security models, <span class="accent">for vetted teams only.</span></h1>
+      <h1>Security models for <span class="accent">vetted teams only.</span></h1>
       <p class="lead">
-        Models that can find real exploits need firm rules about who uses them and on what. These are our commitments for every customer.
+        Our commitments cover who can use our models, what they can test and how we handle their data.
       </p>
     </div>
   </section>
@@ -40,6 +40,7 @@ const rules = [
           ))
         }
       </div>
+      <a class="text-link" href="/security/">Report a security issue <span aria-hidden="true">→</span></a>
     </div>
   </section>
 </BaseLayout>

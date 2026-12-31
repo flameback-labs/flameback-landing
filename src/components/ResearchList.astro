@@ -1,0 +1,41 @@
+---
+import { articlePath, formatDate, isPublished, readingTime, type Publication } from "../lib/research";
+interface Props { entries: Publication[] }
+const { entries } = Astro.props;
+---
+
+<ol class="publications">
+  {entries.map(entry => (
+    <li>
+      <a href={articlePath(entry)}>
+        <div class="details">
+          <span class="kicker">{isPublished(entry) ? entry.data.category : "Draft preview"}</span>
+          <time datetime={entry.data.date.toISOString()}>{formatDate(entry.data.date)}</time>
+          <span>{readingTime(entry)} min read</span>
+        </div>
+        <div>
+          <h3>{entry.data.title}</h3>
+          <p>{entry.data.description}</p>
+        </div>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .publications { border-top: 2px solid var(--ink); }
+  li { border-bottom: 1px solid var(--line-strong); }
+  a { display: grid; grid-template-columns: 170px minmax(0, 1fr) auto; align-items: start; gap: 36px; padding: 32px 0; text-decoration: none; overflow-wrap: anywhere; }
+  .details { display: flex; flex-direction: column; color: var(--muted); font-size: 14px; gap: 4px; }
+  .kicker { margin-bottom: 4px; }
+  h3 { font-size: clamp(22px, 2.4vw, 28px); line-height: 1.25; letter-spacing: -.025em; }
+  p { color: var(--muted); margin-top: 10px; max-width: 64ch; }
+  .arrow { font-size: 28px; line-height: 1; color: var(--crimson); }
+  a:hover h3, a:focus-visible h3 { color: var(--crimson); }
+  @media (max-width: 760px) {
+    a { grid-template-columns: minmax(0, 1fr) auto; gap: 14px; }
+    .details { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+    .kicker { margin: 0; }
+  }
+</style>

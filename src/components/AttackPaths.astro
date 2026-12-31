@@ -1,29 +1,20 @@
 ---
-// One illustrative night for a security agent running on Flameback models: what it tried and how each path ended.
-const paths = [
-  { steps: ["Change the invoice number", "Blocked"], end: "Dead end", kind: "dead" },
-  { steps: ["Reuse an expired login", "Rejected"], end: "Dead end", kind: "dead" },
-  { steps: ["Send two refunds at once", "Pays twice", "Replay is clean"], end: "Dropped", kind: "lead" },
-  { steps: ["Read the code", "Spot an unchecked export", "Pull another customer’s invoices", "Replay confirms it"], end: "Proven", kind: "hit" },
-  { steps: ["Hide a query in the search box", "Handled"], end: "Dead end", kind: "dead" },
+const checks = [
+  { area: "Sign-in", result: "Expired session rejected", status: "Passed" },
+  { area: "Refunds", result: "Duplicate refund reported once", status: "Unconfirmed" },
+  { area: "Exports", result: "Wrong account’s invoices in two test runs", status: "Verified" },
 ];
 ---
 
 <figure class="paths">
-  <p class="tag">One night for an agent on our models · Example</p>
-  <ol>
-    {
-      paths.map(({ steps, end, kind }) => (
-        <li class={kind}>
-          <div class="path-steps">
-            {steps.map((step) => (
-              <span>{step}</span>
-            ))}
-          </div>
-          <strong>{end}</strong>
-        </li>
-      ))
-    }
-  </ol>
-  <figcaption>Finding the real one means paying for all the dead ends. So each try has to cost very little.</figcaption>
+  <p class="tag">Illustrative example · Billing app</p>
+  <ul>
+    {checks.map(({ area, result, status }) => (
+      <li class:list={[{ hit: status === "Verified" }]}>
+        <div><strong>{area}</strong><p>{result}</p></div>
+        <span>{status}</span>
+      </li>
+    ))}
+  </ul>
+  <figcaption>All three checks cost money. Only the export bug counts as a verified finding.</figcaption>
 </figure>

@@ -1,8 +1,10 @@
 ---
 const path = Astro.url.pathname.replace(/\/?$/, "/");
 const navItems = [
+  { href: "/research/", label: "Research" },
   { href: "/thesis/", label: "Thesis" },
   { href: "/governance/", label: "Governance" },
+  { href: "/company/", label: "Company" },
 ];
 ---
 
@@ -17,12 +19,12 @@ const navItems = [
     <nav class="nav-links" id="site-nav" aria-label="Main">
       {
         navItems.map((item) => (
-          <a href={item.href} aria-current={path === item.href ? "page" : undefined}>
+          <a href={item.href} aria-current={path === item.href ? "page" : path.startsWith(item.href) ? "location" : undefined}>
             {item.label}
           </a>
         ))
       }
-      <a href="#contact" class="btn-chamfer btn-ink">Request access</a>
+      <a href="#contact" class="btn-chamfer btn-ink">Get in touch</a>
     </nav>
   </div>
 </header>

@@ -14,7 +14,7 @@ const parts = [
   { part: "head", fill: "#9E1124", points: "204,32 490,72 548,129 521,148 464,109 357,109 300,128" },
   { part: "beak", fill: "#0E0E12", points: "563,141 727,169 554,198 510,178" },
 ];
-const color = (p) => (!focus || p.part === focus ? (focus === "beak" || focus === "body" ? "#9E1124" : p.fill) : "#DAD5C9");
+const color = (p: (typeof parts)[number]) => (!focus || p.part === focus ? (focus === "beak" || focus === "body" ? "#9E1124" : p.fill) : "#DAD5C9");
 ---
 
 <defs>

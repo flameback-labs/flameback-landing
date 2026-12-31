@@ -1,0 +1,30 @@
+---
+interface Props {
+  caption: string;
+  rows: { label: string; value: number }[];
+}
+const { caption, rows } = Astro.props;
+if (rows.some(row => !Number.isFinite(row.value) || row.value < 0)) {
+  throw new Error("BarChart expects non-negative, finite values.");
+}
+const max = Math.max(...rows.map(row => row.value)) || 1;
+---
+
+<figure class="bars">
+  {rows.map(({ label, value }) => (
+    <div class="bar">
+      <span>{label}</span>
+      <div aria-hidden="true"><div style={{width: `${value / max * 100}%`}}></div></div>
+      <strong>{value}</strong>
+    </div>
+  ))}
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<style>
+  .bars { background: var(--paper); border: 1px solid var(--line); padding: 22px; }
+  .bar { display: grid; grid-template-columns: 25% 1fr auto; gap: 12px; align-items: center; font-size: 15px; padding-bottom: 8px; }
+  .bar > div { background: var(--line); }
+  .bar > div > div { height: 12px; background: var(--crimson); }
+  strong { min-width: 4ch; text-align: right; font-variant-numeric: tabular-nums; }
+</style>

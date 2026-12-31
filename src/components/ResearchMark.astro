@@ -1,0 +1,22 @@
+---
+import Bird from "./Bird.astro";
+---
+
+<svg class="research-mark" viewBox="0 0 400 260" fill="none" aria-hidden="true">
+  <path d="M16 32H384M16 228H384M44 10V250M356 10V250M200 10V250" stroke="#CCC8BD" stroke-dasharray="3 5" />
+  <g stroke="#86601A" stroke-width="1.4">
+    <path d="M37 32H51M44 25V39M349 32H363M356 25V39M37 228H51M44 221V235M349 228H363M356 221V235" />
+  </g>
+  <path d="M44 165L200 93L356 165L200 237Z" fill="#211B13" />
+  <path d="M44 144L200 72L356 144L200 216Z" fill="#C29434" stroke="#FAF9F6" stroke-width="4" />
+  <path d="M44 123L200 51L356 123L200 195Z" fill="#9E1124" stroke="#FAF9F6" stroke-width="4" />
+  <path d="M44 97L200 25L356 97L200 169Z" fill="white" stroke="#0E0E12" stroke-width="2" />
+  <g transform="translate(178 39) matrix(.19 .088 -.19 .088 0 0)">
+    <Bird />
+  </g>
+</svg>
+
+<style>
+  .research-mark { width: 100%; max-width: 380px; justify-self: end; }
+  @media (max-width: 920px) { .research-mark { display: none; } }
+</style>

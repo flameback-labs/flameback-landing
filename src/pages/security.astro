@@ -1,0 +1,45 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { email } from "../lib/contact";
+---
+
+<BaseLayout
+  title="Report a security issue | Flameback Labs"
+  description="How to report a suspected security issue affecting Flameback Labs privately and coordinate disclosure with our team."
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Security</p>
+      <h1>Report a <span class="accent">security issue.</span></h1>
+      <p class="lead">If you notice a possible vulnerability in a Flameback Labs website or service, please contact us privately. A brief description is enough to start.</p>
+      <a class="text-link" href={`mailto:${email}?subject=Security%20report`}>{email} <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <p class="kicker">Coordinated disclosure</p>
+      <h2>What to include in your report.</h2>
+      <div class="three-col">
+        <article class="panel">
+          <h3>Where and when</h3>
+          <p>Name the affected page or service and tell us roughly when you noticed the issue. Remove any private information from links.</p>
+        </article>
+        <article class="panel gold">
+          <h3>What you observed</h3>
+          <p>Describe what you expected, what happened and who might be affected. Please leave out credentials, personal data and customer records.</p>
+        </article>
+        <article class="panel ink">
+          <h3>How to follow up</h3>
+          <p>Include a way to reach you. If you have sensitive supporting material, ask us to agree on a way to share it before sending it.</p>
+        </article>
+      </div>
+      <div class="responsibility">
+        <div>
+          <h2>Before sharing publicly</h2>
+          <p>Please give us time to review the report and coordinate disclosure with you. This reporting channel does not grant permission to test systems or access other people’s data.</p>
+        </div>
+        <a class="btn-outline" href="/governance/">Read our commitments</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,102 +1,76 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Specimen from "../components/Specimen.astro";
 ---
 
 <BaseLayout
-  title="Thesis: finding exploits is a search problem | Flameback Labs"
-  description="How many bugs your agents find depends on how much inference you can afford. We’re building models around one metric: cost per verified finding."
+  title="Our thesis | Flameback Labs"
+  description="Why we think cost per verified finding is the right way to evaluate inference for security agents, and how we plan to test that idea."
 >
   <section class="page-hero">
     <div class="container">
-      <p class="eyebrow">Thesis</p>
-      <h1>Finding exploits is <span class="accent">a search problem.</span></h1>
+      <p class="eyebrow">Our thesis</p>
+      <h1>Finding bugs is <span class="accent">a search problem.</span></h1>
       <p class="lead">
-        Security agents can read code and target specific paths instead of guessing blindly. The more they can afford to try, the more they find, and inference is most of that cost. We’re building around one number: <strong>cost per verified finding</strong>.
+        How much of a new release can a security team afford to check before morning? We think the answer depends in part on how much it costs to run the models behind its agents.
+      </p>
+      <p class="lead">
+        A cheaper model can still be expensive if it misses bugs or sends the team chasing false alarms. That’s why we want to measure <strong>cost per verified finding</strong>.
       </p>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
-      <p class="kicker">The approach</p>
-      <h2>Cost-efficient inference lets defenders check as much as attackers.</h2>
+      <p class="kicker">Our approach</p>
+      <h2>Where we think the cost can come down.</h2>
       <div class="three-col">
         <article class="panel">
-          <p class="tag">Breadth</p>
-          <h3>Small models for high-volume tests</h3>
-          <p>Finding bugs takes a huge number of attempts, and most are dead ends. Flagship models cost too much to check everything, every night. Compact models trained for security work don’t have to.</p>
+          <p class="tag">Model size</p>
+          <h3>Start small</h3>
+          <p>We’re exploring how much routine work a compact model can handle and when a larger model is worth the extra cost.</p>
         </article>
         <article class="panel gold">
-          <p class="tag">Depth</p>
-          <h3>Stronger models for the hard part</h3>
-          <p>When a path needs deeper reasoning, it moves up to a bigger model, including a frontier one if you want it to.</p>
+          <p class="tag">Scheduling</p>
+          <h3>Use the overnight window</h3>
+          <p>A nightly check can wait for other requests to arrive. Grouping those requests could let a single GPU serve more agents in the same time.</p>
         </article>
         <article class="panel ink">
-          <p class="tag">Proof</p>
-          <h3>Only count bugs that reproduce</h3>
-          <p>AI models can report convincing bugs that aren’t real. So we score our models only on findings that can be replayed.</p>
+          <p class="tag">Specialization</p>
+          <h3>Learn from missed bugs</h3>
+          <p>We plan to study where general models fall short in our own test environments. Those cases will guide which security tasks we train for first.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="surface-band">
+  <section class="white-band" id="evaluation">
     <div class="container">
-      <p class="kicker">Why us</p>
-      <h2>Why security workloads need specialized inference.</h2>
-      <div class="three-col">
-        <article class="panel">
-          <p class="tag">General models refuse</p>
-          <h3>Models built for authorized security testing</h3>
-          <p>General models refuse tasks that look like hacking, and the strongest cyber models are restricted. We’re building models for vetted teams with permission to test.</p>
-        </article>
-        <article class="panel gold">
-          <p class="tag">Flagship models cost a lot</p>
-          <h3>Priced to run every night</h3>
-          <p>Flagship prices make nightly runs too expensive. We’re building compact models and custom GPU kernels so nightly checks are routine.</p>
-        </article>
-        <article class="panel ink">
-          <p class="tag">Most serving is built for chat</p>
-          <h3>Built for nightly batches</h3>
-          <p>Overnight security work doesn’t need instant replies, so we can pack every GPU full and drive the cost of each attempt down.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="white-band">
-    <div class="container">
-      <p class="kicker">The stack</p>
-      <h2>How the training and serving loop works.</h2>
+      <p class="kicker">Evaluation plan</p>
+      <h2>How we’ll test the idea.</h2>
+      <p class="intro">We want to compare model setups using the same agent, test environment and time limit. Each run starts from the same version of the software.</p>
       <ol class="loop">
-        <li><h3>Train</h3><p>Compact models trained to find bugs</p></li>
-        <li><h3>Speed up</h3><p>Custom GPU kernels that cut the cost of every attempt</p></li>
-        <li><h3>Serve</h3><p>Enough calls to check everything, every night</p></li>
-        <li><h3>Score</h3><p>In our own tests, only bugs that reproduce count</p></li>
+        <li><h3>Run</h3><p>Give the agent the same set of authorized checks.</p></li>
+        <li><h3>Verify</h3><p>Repeat each reported issue and count each reproducible bug once.</p></li>
+        <li><h3>Account</h3><p>Add up all inference costs, including retries and verification.</p></li>
+        <li><h3>Compare</h3><p>Divide that cost by the number of verified findings.</p></li>
       </ol>
-      <p class="loop-back">What works in our own test environments trains the next model</p>
+      <p class="loop-back">If a run finds no verified bugs, we’ll report the spend and zero findings separately.</p>
     </div>
   </section>
 
   <section class="section" id="walls">
     <div class="container">
-      <p class="kicker">Deployment</p>
-      <h2>Our cloud, or your environment.</h2>
-      <p class="intro">You’ll be able to call our models through an API, or run them where your systems live, so your code and data can stay there.</p>
-      <div class="walls-wrap">
-        <div class="walls">
-          <p>Your environment</p>
-          <div class="walls-row">
-            <div><h3>Your systems</h3><ul><li>Source code and services</li><li>APIs and logins</li><li>Tonight’s release</li></ul></div>
-            <span aria-hidden="true">←</span>
-            <div><h3>Your agents</h3><ul><li>Pick what to test</li><li>Try paths in parallel</li><li>Replay every hit</li></ul></div>
-            <span aria-hidden="true">⇄</span>
-            <div class="us"><h3>Flameback models</h3><ul><li>Many small, fast models</li><li>Trained for security work</li><li>Batched to fill every GPU</li></ul></div>
-          </div>
-        </div>
-        <div class="outside">
-          <p><strong>External, only if you opt in:</strong> a frontier model handles the hard leads ours can’t solve.</p>
+      <p class="kicker">Deployment plans</p>
+      <h2>Where inference could run.</h2>
+      <p class="intro">We’re designing for two options. Teams could call a hosted API or run inference in their own environment when code and findings need to stay there.</p>
+      <div class="walls">
+        <p>Proposed deployment in your environment</p>
+        <div class="walls-row">
+          <div><h3>Your systems</h3><ul><li>Source code</li><li>Applications</li><li>APIs</li></ul></div>
+          <span aria-hidden="true">⇄</span>
+          <div><h3>Your agents</h3><ul><li>Choose tests</li><li>Request model responses</li><li>Verify findings</li></ul></div>
+          <span aria-hidden="true">⇄</span>
+          <div class="us"><h3>Flameback</h3><ul><li>Model selection</li><li>Batch scheduling</li><li>Local inference</li></ul></div>
         </div>
       </div>
     </div>
@@ -105,25 +79,13 @@ import Specimen from "../components/Specimen.astro";
   <section class="white-band">
     <div class="container">
       <p class="kicker">Roadmap</p>
-      <h2>We’re building the whole stack.</h2>
-      <ol class="steps three">
-        <li><div class="step-head"><span>Now</span></div><h3>Cost-efficient open-weight models</h3><p>Tuned for agents that run all night</p></li>
-        <li><div class="step-head"><span>Next</span></div><h3>Our own cyber models</h3><p>Trained where stock models fall short</p></li>
-        <li><div class="step-head"><span>Later</span></div><h3>Custom GPU kernels</h3><p>Lowering the cost per attempt even further</p></li>
+      <h2>What we’re working on.</h2>
+      <ol class="steps">
+        <li><div class="step-head"><span>Now</span></div><h3>Open-weight models</h3><p>Explore how to serve existing models for overnight security tests.</p></li>
+        <li><div class="step-head"><span>Next</span></div><h3>Specialized models</h3><p>Train models for tasks where the existing options struggle.</p></li>
+        <li><div class="step-head"><span>Later</span></div><h3>Custom GPU kernels</h3><p>Investigate whether custom kernels can reduce the cost of recurring workloads.</p></li>
       </ol>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container hero-grid">
-      <div class="name-copy">
-        <p class="kicker">The name</p>
-        <h2>Why “Flameback”</h2>
-        <p>
-          The black-rumped flameback is a golden-backed woodpecker from South Asia. It taps along a tree until it finds the bugs underneath, which is the idea behind our models.
-        </p>
-      </div>
-      <Specimen caption="Dinopium benghalense" />
+      <a class="text-link" href="/research/">Explore our research <span aria-hidden="true">→</span></a>
     </div>
   </section>
 </BaseLayout>

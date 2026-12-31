@@ -4,3 +4,8 @@ dist/
 .DS_Store
 .env
 .env.*
+
+# Local work stays outside the public source repository.
+src/content/research/*.draft.md
+src/content/research/*.draft.mdx
+src/papers/*.draft.pdf

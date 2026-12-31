@@ -1,0 +1,24 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PerchedBird from "../components/PerchedBird.astro";
+---
+<BaseLayout title="Page not found | Flameback Labs" description="Find your way back to Flameback Labs." noindex>
+  <section class="page-hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">Error 404</p>
+        <h1>Page <span class="accent">not found.</span></h1>
+        <p class="lead">This link may be out of date. Try the homepage or browse our research.</p>
+        <div class="cta-actions">
+          <a class="btn-chamfer btn-crimson" href="/">Back home</a>
+          <a class="btn-outline" href="/research/">Browse research</a>
+        </div>
+      </div>
+      <svg viewBox="0 0 260 260" aria-hidden="true"><PerchedBird /></svg>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .cta-actions { margin-top: 28px; }
+  svg { width: min(100%, 280px); justify-self: center; }
+</style>
