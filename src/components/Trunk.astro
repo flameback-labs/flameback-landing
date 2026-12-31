@@ -1,34 +1,67 @@
 ---
 import PerchedBird from "./PerchedBird.astro";
 
-// The bird taps every plate of the trunk. Dark diamonds are taps that held; the red plate gave way.
-const names = ["Refunds", "Invites", "Webhooks", "Search", "Logins", "Exports", "Payments", "Uploads", "Admin", "Partners", "Mobile", "Reports"];
-const lean = [14, 0, 8, 26, 4, 0, 22, 2, 28, 10, 20, 6];
-const taps = [[1030], [990, 1045], [1010], [980, 1030], [1000], [], [1040, 1085], [990], [1020], [1000, 1050], [1030], [1000]];
-const top = 230 - 5 * 118;
-const plates = names.map((name, i) => {
-  const y = top + i * 118;
-  const x = 742 + lean[i];
-  const cut = 1120 + (i % 3) * 90;
-  const hit = name === "Exports";
-  const face = name === "Partners" ? `446,${y} ${cut + 106},${y} ${cut},${y + 106} ${x},${y + 106} ${x},${y + 62} 486,${y + 34}` : hit ? `${x},${y} ${cut + 106},${y} ${cut},${y + 106} ${x},${y + 106} ${x},${y + 84} ${x + 22},${y + 59} ${x},${y + 34}` : `${x + 14},${y} ${cut + 106},${y} ${cut},${y + 106} ${x},${y + 106} ${x},${y + 30}`;
-  return { name, y, x, hit, face, rest: `${cut + 120},${y} 2600,${y} 2600,${y + 106} ${cut + 14},${y + 106}`, taps: taps[i] };
-});
+// The gold contours echo tree rings. One circuit reaches the bird's beak.
+const circuits = [
+  "M13 249H38L62 225V129L30 97V50",
+  "M29 314V287L79 237V111L56 88V27",
+  "M94 53V79L103 88V206L90 219V248L54 284V329",
+  "M32 192V160L11 139",
+  "M78 422V343L127 294V177L162 142",
+  "M104 447V379L151 332V221L185 187",
+  "M135 425V394L183 346V266L201 248",
+  "M172 443V401L218 355V315",
+];
+const nodes = [[13,249],[30,50],[29,314],[56,27],[94,53],[54,329],[32,192],[11,139],[78,422],[162,142],[104,447],[185,187],[135,425],[201,248],[172,443],[218,315]];
 ---
 
-<figure class="trunk">
-  <svg viewBox="0 165 930 685" role="img" aria-label="The Flameback woodpecker taps a trunk made of your systems: webhooks, search, logins, payments and more. One plate, exports, gives way.">
-    <g aria-hidden="true">
-      {plates.map((p) => (
-        <g class={p.hit ? "plate hit" : p.y < 50 ? "plate high" : "plate"}>
-          <polygon points={p.face} />
-          <polygon points={p.rest} />
-          <text x={p.x + (p.hit ? 40 : 30)} y={p.y + 64}>{p.name}</text>
-          {p.taps.map((t) => <path d={`M${t} ${p.y + 44}l9 9-9 9-9-9z`} />)}
-        </g>
-      ))}
-      <g class="peck"><g transform="translate(787 139.6) scale(-2.717 2.717)"><PerchedBird /></g></g>
-    </g>
-  </svg>
-  <figcaption>It taps everything. It stops where it’s hollow.</figcaption>
-</figure>
+<svg class="woodpecker" viewBox="0 0 560 470" fill="none" role="img"
+  aria-label="A golden flameback woodpecker taps a single red point on a tree of circuit traces.">
+  <defs>
+    <linearGradient id="ring-ink" x1="0" x2="1" y1="0" y2="0.5">
+      <stop stop-color="#B48D42" stop-opacity="0" />
+      <stop offset="0.52" stop-color="#B48D42" stop-opacity=".45" />
+      <stop offset="1" stop-color="#B48D42" stop-opacity=".15" />
+    </linearGradient>
+  </defs>
+  <g stroke="url(#ring-ink)" stroke-width="1">
+    {Array.from({length: 21}, (_, i) => <circle cx="324" cy="235" r={60 + i * 8} />)}
+  </g>
+  <g stroke="#BDB6A5" stroke-width="1.6">
+    {circuits.map(d => <path d={d} />)}
+    {nodes.map(([x, y]) => <circle cx={x} cy={y} r="4" fill="var(--paper)" />)}
+  </g>
+  <path d="M20 395V351L103 268V234L116 221V126L143 99" stroke="var(--crimson)" stroke-width="2.4" />
+  <path d="M143 99V56L165 34V12" stroke="#C29434" stroke-width="1.8" />
+  <path d="M20 388L27 395L20 402L13 395Z" fill="var(--crimson)" />
+  <path d="M165 6L171 12L165 18L159 12Z" fill="var(--gold)" />
+  <path d="M78 403L123 358H317L301 374H131Z" fill="var(--ink)" />
+  <path d="M121 382H213L193 390H113Z" fill="var(--gold)" />
+  <g class="tap">
+    <g transform="translate(134 4) scale(1.72)"><PerchedBird /></g>
+  </g>
+  <g transform="translate(143 99)">
+    <circle class="echo" r="18" stroke="var(--crimson)" stroke-width="1.5" />
+    <circle r="14" fill="var(--paper)" stroke="var(--crimson)" stroke-width="1.4" />
+    <path d="M0 -8L8 0L0 8L-8 0Z" fill="var(--crimson)" />
+  </g>
+</svg>
+
+<style>
+  .woodpecker { width: 100%; height: auto; }
+  .tap { transform-origin: 287px 358px; animation: tap 6s ease-in-out 1s infinite; }
+  .echo { opacity: .25; animation: echo 6s ease-out 1s infinite; }
+  @keyframes tap {
+    0%, 12%, 19%, 100% { transform: none; }
+    6%, 15% { transform: rotate(2deg); }
+    10%, 18% { transform: rotate(-1deg); }
+  }
+  @keyframes echo {
+    0%, 17% { opacity: 0; transform: scale(.85); }
+    18% { opacity: .65; }
+    36%, 100% { opacity: 0; transform: scale(2.6); }
+  }
+  @media (max-width: 720px) {
+    .woodpecker { justify-self: center; max-width: 370px; }
+  }
+</style>

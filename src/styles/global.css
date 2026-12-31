@@ -116,7 +116,6 @@ body {
 }
 
 /* Heroes */
-.hero { padding: 78px 0 66px; }
 .hero-grid { display: grid; grid-template-columns: 1.28fr 0.72fr; gap: 56px; align-items: center; }
 .hero .cta-actions { margin-top: 32px; }
 .page-hero { padding: 72px 0 60px; border-bottom: 1px solid var(--line); }
@@ -263,7 +262,7 @@ body {
 
 @media (max-width: 760px) {
   .container, .nav-inner { padding-left: 22px; padding-right: 22px; }
-  .hero, .page-hero { padding: 48px 0 52px; }
+  .page-hero { padding: 48px 0 52px; }
   .section, .white-band, .surface-band { padding: 56px 0; }
   p.lead { font-size: 18px; }
   .specimen { max-width: 340px; }
@@ -272,7 +271,6 @@ body {
   .closing { padding: 56px 0; }
   .cta-actions { gap: 10px; }
   .cta-actions a { padding-inline: 14px; }
-  .hero h1 { font-size: clamp(32px, 10vw, 38px); }
   .walls { padding: 0 16px 16px; }
   .menu-toggle { display: block; }
   .nav-links {
@@ -288,29 +286,45 @@ body {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 
-/* Built from the bird: straight cuts, 45 degree angles, clean gaps */
-.hero-bird { position: relative; overflow: hidden; padding: 84px 0 76px; }
-.hero-bird .hero-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
-.trunk { position: relative; }
-.trunk svg { width: 100%; height: auto; overflow: visible; }
-.trunk figcaption { position: absolute; left: 2%; top: calc(100% + 12px); max-width: min(21em, 74%); text-wrap: balance; line-height: 1.45; font-size: 15px; font-weight: 500; color: var(--muted); }
-.plate polygon { fill: #E5DFD2; }
-.plate text { font: 600 27px "Inter", sans-serif; letter-spacing: -0.01em; fill: #625D53; }
-.plate path { fill: #B3AC9D; }
-.plate.hit polygon { fill: var(--crimson); }
-.plate.hit text { fill: #fff; }
-.trunk .peck { transform-origin: 530px 702px; animation: peck 5s ease-in-out 1s infinite; }
-@keyframes peck { 0%, 78%, 84%, 90%, 100% { transform: none; } 81%, 87%, 93% { transform: rotate(-2.4deg); } }
-
-@media (max-width: 920px) {
-  .hero-bird .hero-grid { grid-template-columns: 1fr; gap: 44px; }
-  .hero-bird { padding-bottom: 92px; }
-  .plate.high { display: none; }
+/* Homepage */
+.hero {
+  padding: clamp(56px, 6vw, 86px) 0;
+  background: linear-gradient(90deg, var(--paper) 4%, transparent 78%);
 }
-@media (max-width: 700px) {
-  .hero-bird { padding-top: 44px; }
-  .plate text { font-size: 32px; }
-  .trunk figcaption { width: 72%; font-size: 14px; }
+.hero .hero-grid { grid-template-columns: 52% 48%; gap: 0; }
+.hero h1 { font-size: clamp(44px, 6.1vw, 72px); letter-spacing: -.055em; line-height: 1.035; }
+.hero h1 span { display: block; }
+.hero .lead { max-width: min(43ch, 93%); margin-top: 26px; text-wrap: pretty; }
+.hero .cta-actions { align-items: center; gap: 28px; }
+.hero .btn-chamfer { min-height: 48px; padding-inline: 22px; }
+.hero-research {
+  display: inline-flex; align-items: center; gap: 9px; min-height: 44px;
+  font-size: 14px; color: var(--ink); font-weight: 600; text-decoration: none;
+}
+.hero-research:hover { color: var(--crimson); text-decoration: underline; }
+.hero .cta-actions span { font-size: 18px; }
+@media (min-width: 721px) and (max-width: 960px) {
+  .hero .eyebrow { font-size: 11px; letter-spacing: .07em; }
+  .hero .lead { font-size: 17px; max-width: min(34ch, 93%); }
+  .hero .cta-actions { gap: 18px; }
+  .hero .btn-chamfer { padding-inline: 14px; }
+}
+@media (max-width: 720px) {
+  .hero { padding: 46px 0 28px; background: linear-gradient(var(--paper), transparent 76%); }
+  .hero .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .hero .eyebrow { font-size: 11px; letter-spacing: .065em; margin-bottom: 16px; gap: 9px; }
+  .hero h1 { font-size: clamp(36px, 11.4vw, 64px); }
+  .hero .lead { max-width: 44ch; margin-top: 18px; font-size: 17px; line-height: 1.55; }
+  .hero .cta-actions { margin-top: 22px; gap: 20px; }
+  .hero .cta-actions .hero-research { padding: 0; }
+  .hero .cta-actions .btn-chamfer { padding-inline: 16px; }
+}
+@media (max-width: 374px) {
+  .hero .eyebrow { font-size: 10px; }
+  .hero .cta-actions { gap: 14px; }
+  .hero .cta-actions a { font-size: 13px; gap: 5px; }
+  .hero .cta-actions .btn-chamfer { padding-inline: 12px; }
+  .hero-research span { display: none; }
 }
 @media (max-width: 440px) {
   .paths li { flex-direction: column; align-items: flex-start; gap: 8px; }
